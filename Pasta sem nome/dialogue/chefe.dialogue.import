@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://b7fkkrdu5hnmv"
+path="res://.godot/imported/chefe.dialogue-f58be6799350eb5c138068b03025f08b.tres"
+
+[deps]
+
+source_file="res://dialogue/chefe.dialogue"
+dest_files=["res://.godot/imported/chefe.dialogue-f58be6799350eb5c138068b03025f08b.tres"]
+
+[params]
+
+defaults=true

@@ -13,6 +13,10 @@
 [ext_resource type="Texture2D" uid="uid://bepprq88ri2g0" path="res://sprites/Milena2.0/MilenaBackWalk.png" id="11_xrvi5"]
 [ext_resource type="PackedScene" uid="uid://fg4ehg7q57oa" path="res://scenes/objects/about.tscn" id="12_rokrc"]
 [ext_resource type="PackedScene" uid="uid://b8almicvqiyt0" path="res://scenes/objects/porta.tscn" id="13_pdsfl"]
+[ext_resource type="PackedScene" uid="uid://ck0dyje2nu4tw" path="res://scenes/npcs/chefe.tscn" id="14_olbdh"]
+[ext_resource type="PackedScene" uid="uid://dl6m5whyo5cli" path="res://scenes/actions/actionable.tscn" id="15_ddv6l"]
+[ext_resource type="Resource" uid="uid://b7fkkrdu5hnmv" path="res://dialogue/chefe.dialogue" id="16_olbdh"]
+[ext_resource type="Script" uid="uid://cixth7o4opc8" path="res://scripts/passa.gd" id="17_ddv6l"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jm07w"]
 texture = ExtResource("1_s8i67")
@@ -14656,6 +14660,11 @@ size = Vector2(194.25, 26.25)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_th8uf"]
 size = Vector2(20, 17)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_86ap7"]
+radius = 262.8938
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6rex0"]
+
 [node name="Escritorio" type="Node2D" unique_id=1397630322]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=507489172]
@@ -14692,36 +14701,6 @@ sprite_frames = SubResource("SpriteFrames_efhpu")
 animation = &"runB"
 
 [node name="Panel" parent="player" unique_id=1711709439 instance=ExtResource("12_rokrc")]
-
-[node name="player2" parent="." unique_id=1894290119 instance=ExtResource("3_pdsfl")]
-z_index = 1000
-position = Vector2(-14, -351)
-scale = Vector2(2.1002877, 2.1002877)
-atualPlayer = "Milena"
-VELOCIDADE = 100
-
-[node name="Camera2D2" type="Camera2D" parent="player2" unique_id=1634375721]
-position = Vector2(0.6525879, 2.0007782)
-rotation = -0.5014508
-scale = Vector2(0.6666667, 0.6666667)
-skew = 1.5690356
-zoom = Vector2(4, 4)
-limit_enabled = false
-position_smoothing_enabled = true
-position_smoothing_speed = 8.0
-
-[node name="Menu" parent="player2" unique_id=1742651405 instance=ExtResource("4_ooc2v")]
-
-[node name="CanvasLayer" parent="player2" unique_id=690585063 instance=ExtResource("5_6h38i")]
-
-[node name="animaco" type="AnimatedSprite2D" parent="player2" unique_id=1159833077]
-texture_filter = 1
-position = Vector2(0, -2)
-scale = Vector2(0.11458333, 0.11458333)
-sprite_frames = SubResource("SpriteFrames_efhpu")
-animation = &"runB"
-
-[node name="Panel" parent="player2" unique_id=854757820 instance=ExtResource("12_rokrc")]
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=595637348]
 
@@ -14947,3 +14926,21 @@ shape = SubResource("RectangleShape2D_th8uf")
 position = Vector2(-228, -322)
 rotation = -1.5416353
 cena_destino = "res://scenes/inicio.tscn"
+
+[node name="Chefe" parent="." unique_id=1349373060 instance=ExtResource("14_olbdh")]
+position = Vector2(249, -437.00003)
+scale = Vector2(0.07841767, 0.07841767)
+
+[node name="Actionable" parent="Chefe" unique_id=886247892 instance=ExtResource("15_ddv6l")]
+dialogue_resource = ExtResource("16_olbdh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Chefe/Actionable" unique_id=45845639]
+position = Vector2(25.504452, 841.64734)
+shape = SubResource("CircleShape2D_86ap7")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=836508519]
+position = Vector2(-152, -330)
+script = ExtResource("17_ddv6l")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1560679441]
+shape = SubResource("RectangleShape2D_6rex0")

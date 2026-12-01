@@ -36,7 +36,7 @@ func _ready() -> void:
 func _show_quit_confirmation():
 	var dialogue_resource = load("res://dialogue/quit_confirmation.dialogue")
 	if dialogue_resource:
-		DialogueManager.show_dialogue_balloon(dialogue_resource)
+		DialogueManager.show_dialogue_balloon_scene("res://dialogue/balloon/pokemon_balloon.tscn", dialogue_resource)
 		menu.visible = false
 	else:
 		print("Erro: diálogo não encontrado")

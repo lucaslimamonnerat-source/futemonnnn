@@ -25,7 +25,7 @@
 [ext_resource type="Texture2D" uid="uid://r6ywcq23656a" path="res://sprites/Milena2.0/MilenaIdleBack.png" id="21_c7kb7"]
 [ext_resource type="Texture2D" uid="uid://byuon4yw3gqd8" path="res://sprites/Milena2.0/MilenaIdleRight.png" id="22_ncvtg"]
 [ext_resource type="PackedScene" uid="uid://dl6m5whyo5cli" path="res://scenes/actions/actionable.tscn" id="22_pyc3p"]
-[ext_resource type="PackedScene" uid="uid://brce2wawbh4kc" path="res://scenes/npc.tscn" id="22_xmcgw"]
+[ext_resource type="PackedScene" uid="uid://brce2wawbh4kc" path="res://scenes/npcs/npc.tscn" id="22_xmcgw"]
 [ext_resource type="Resource" uid="uid://c7rvaf1ql0due" path="res://dialogue/dialogue.dialogue" id="23_j1e7b"]
 [ext_resource type="Texture2D" uid="uid://q7hhnxok5ugc" path="res://sprites/Milena2.0/MilenaRightWalk.png" id="23_sv3ku"]
 [ext_resource type="Texture2D" uid="uid://lfqeacsgcmrn" path="res://sprites/Milena2.0/MilenaFrontWalk.png" id="24_kawub"]

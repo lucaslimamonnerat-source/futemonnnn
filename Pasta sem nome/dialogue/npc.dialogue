@@ -6,7 +6,7 @@ if State.amazon == 0:
 	- Em cima
 		Gambit: Que bom.
 		Prossiga sua rota
-	- Em baixo:
+	- Em baixo
 		Gambit: Seu Nojento
 		Suma
 else:

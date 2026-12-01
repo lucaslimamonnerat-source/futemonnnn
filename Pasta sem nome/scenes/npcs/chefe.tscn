@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://ck0dyje2nu4tw"]
+
+[ext_resource type="Texture2D" uid="uid://dwrtuhrvknin5" path="res://sprites/novos/mickey.png" id="1_o7yvi"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xbxhx"]
+atlas = ExtResource("1_o7yvi")
+region = Rect2(0, 0, 370, 520)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_86ap7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xbxhx")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_86ap7"]
+size = Vector2(185, 274)
+
+[node name="Chefe" type="StaticBody2D" unique_id=1349373060]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=851959656]
+sprite_frames = SubResource("SpriteFrames_86ap7")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1100002457]
+position = Vector2(36.5, 98)
+shape = SubResource("RectangleShape2D_86ap7")
