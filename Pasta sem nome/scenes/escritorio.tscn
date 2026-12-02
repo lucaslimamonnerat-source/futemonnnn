@@ -17,6 +17,8 @@
 [ext_resource type="PackedScene" uid="uid://dl6m5whyo5cli" path="res://scenes/actions/actionable.tscn" id="15_ddv6l"]
 [ext_resource type="Resource" uid="uid://b7fkkrdu5hnmv" path="res://dialogue/chefe.dialogue" id="16_olbdh"]
 [ext_resource type="Script" uid="uid://cixth7o4opc8" path="res://scripts/passa.gd" id="17_ddv6l"]
+[ext_resource type="PackedScene" uid="uid://brce2wawbh4kc" path="res://scenes/npcs/npc.tscn" id="18_wetde"]
+[ext_resource type="Resource" uid="uid://dv2x6ufbleyby" path="res://dialogue/npc.dialogue" id="19_fhdqw"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jm07w"]
 texture = ExtResource("1_s8i67")
@@ -14665,6 +14667,8 @@ radius = 262.8938
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6rex0"]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_xrvi5"]
+
 [node name="Escritorio" type="Node2D" unique_id=1397630322]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=507489172]
@@ -14944,3 +14948,15 @@ script = ExtResource("17_ddv6l")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1560679441]
 shape = SubResource("RectangleShape2D_6rex0")
+
+[node name="npc" parent="." unique_id=773783968 instance=ExtResource("18_wetde")]
+position = Vector2(200, -340)
+scale = Vector2(1.31, 1.31)
+
+[node name="Actionable" parent="npc" unique_id=1657978680 instance=ExtResource("15_ddv6l")]
+dialogue_resource = ExtResource("19_fhdqw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="npc/Actionable" unique_id=892056544]
+position = Vector2(1, 0)
+scale = Vector2(2.3243127, 2.3243127)
+shape = SubResource("CircleShape2D_xrvi5")
