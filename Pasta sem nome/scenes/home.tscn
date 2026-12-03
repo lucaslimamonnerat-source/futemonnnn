@@ -7,7 +7,6 @@
 [ext_resource type="PackedScene" uid="uid://dske1gb86d374" path="res://scenes/objects/fodareu.tscn" id="4_reixx"]
 [ext_resource type="Texture2D" uid="uid://bdsh0fn44lc4d" path="res://sprites/Inventory/bill.png" id="4_uhids"]
 
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_86ap7"]
 size = Vector2(252.78577, 362.69287)
 
@@ -20,7 +19,8 @@ script = ExtResource("1_yxilm")
 [node name="ShadowPlayer" parent="." unique_id=2006692589 instance=ExtResource("1_krot7")]
 position = Vector2(644.00006, 202.00002)
 scale = Vector2(0.18197225, 0.18197225)
-ir = "inicio.tscn"
+ir = "escritorio.tscn"
+personagem = "Milena"
 
 [node name="MilenaIdleAnimation" type="Sprite2D" parent="ShadowPlayer" unique_id=1996556983]
 position = Vector2(0, -65.94409)
@@ -44,6 +44,7 @@ shape = SubResource("RectangleShape2D_86ap7")
 position = Vector2(496, 278.00003)
 scale = Vector2(0.18197225, 0.18197225)
 ir = "iris.tscn"
+personagem = "Iris"
 
 [node name="1IrisIdle" type="Sprite2D" parent="ShadowPlayer2" unique_id=1118261105]
 position = Vector2(4.121582, -1.373764)

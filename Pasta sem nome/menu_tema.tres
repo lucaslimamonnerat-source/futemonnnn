@@ -1,0 +1,13 @@
+[gd_resource type="Theme" format=3 uid="uid://bp548dy376yqp"]
+
+[ext_resource type="FontFile" uid="uid://db377vhd2sd2x" path="res://sprites/fonts/pokemon_pixel_font.ttf" id="1_ivfxs"]
+[ext_resource type="FontFile" uid="uid://byat2r0jg4anv" path="res://dialogue/balloon/PressStart2P-Regular.ttf" id="2_h4w6o"]
+
+[resource]
+default_font = ExtResource("1_ivfxs")
+Button/colors/font_color = Color(0.875, 0.875, 0.875, 1)
+Button/colors/font_outline_color = Color(0, 0, 0, 1)
+Button/font_sizes/font_size = 20
+Button/fonts/font = ExtResource("1_ivfxs")
+Label/font_sizes/font_size = 18
+Label/fonts/font = ExtResource("2_h4w6o")

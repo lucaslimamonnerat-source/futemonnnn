@@ -63,9 +63,9 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -276.0
-offset_top = 50.0
+offset_top = 65.51
 offset_right = 274.0
-offset_bottom = 204.0
+offset_bottom = 219.51001
 grow_horizontal = 2
 text = "HISTORETAS"
 label_settings = SubResource("LabelSettings_cp8n1")
@@ -75,9 +75,9 @@ texture_filter = 1
 custom_minimum_size = Vector2(1, 0)
 layout_mode = 0
 offset_left = 484.0
-offset_top = 261.0
+offset_top = 291.995
 offset_right = 810.0
-offset_bottom = 325.0
+offset_bottom = 355.99493
 size_flags_vertical = 3
 theme = SubResource("Theme_okbob")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
@@ -89,30 +89,13 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_oiqld")
 theme_override_styles/hover = SubResource("StyleBoxFlat_4jmj5")
 text = "AI DENTO"
 
-[node name="Button4" type="Button" parent="." unique_id=1286230277]
-texture_filter = 1
-layout_mode = 0
-offset_left = 483.0
-offset_top = 331.0
-offset_right = 811.0
-offset_bottom = 396.0
-size_flags_vertical = 3
-theme = SubResource("Theme_okbob")
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("3_4jmj5")
-theme_override_font_sizes/font_size = 32
-theme_override_styles/normal = SubResource("StyleBoxFlat_egsp4")
-theme_override_styles/hover = SubResource("StyleBoxFlat_4jmj5")
-text = "CONTINUARRR"
-
 [node name="Button2" type="Button" parent="." unique_id=355904285]
 texture_filter = 1
 layout_mode = 0
 offset_left = 483.0
-offset_top = 402.0
+offset_top = 372.775
 offset_right = 811.0
-offset_bottom = 467.0
+offset_bottom = 437.775
 size_flags_vertical = 3
 theme = SubResource("Theme_okbob")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
@@ -127,9 +110,9 @@ text = "OPRESSOES"
 texture_filter = 1
 layout_mode = 0
 offset_left = 482.0
-offset_top = 475.0
+offset_top = 455.045
 offset_right = 811.0
-offset_bottom = 539.0
+offset_bottom = 519.04297
 size_flags_vertical = 3
 theme = SubResource("Theme_okbob")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
@@ -141,6 +124,5 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_4jmj5")
 text = "VAZAR"
 
 [connection signal="pressed" from="Button" to="." method="_on_start_pressed"]
-[connection signal="pressed" from="Button4" to="." method="_on_continuar_pressed"]
 [connection signal="pressed" from="Button2" to="." method="_on_opcoes_pressed"]
 [connection signal="pressed" from="Button3" to="." method="_on_quit_pressed"]

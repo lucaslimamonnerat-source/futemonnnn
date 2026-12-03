@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://b3afbtgrkwd83"]
+
+[ext_resource type="Script" uid="uid://2jo88kodphf2" path="res://scenes/objects/entrada_automatica.gd" id="1_6y85d"]
+[ext_resource type="Texture2D" uid="uid://bn1ow175g4ob5" path="res://sprites/Cenario/pprtNEWS.png" id="2_inwlu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w33nd"]
+size = Vector2(108, 110)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ttip5"]
+size = Vector2(185, 635)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_toidv"]
+size = Vector2(159.5, 459)
+
+[node name="pprtNEWS" type="Area2D" unique_id=1601829667]
+
+[node name="Entrada" type="Area2D" parent="." unique_id=1344958896]
+script = ExtResource("1_6y85d")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Entrada" unique_id=1851200434]
+position = Vector2(639, 626)
+shape = SubResource("RectangleShape2D_w33nd")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=223757033]
+position = Vector2(544, 374)
+texture = ExtResource("2_inwlu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=824905076]
+position = Vector2(464.5, 394.5)
+shape = SubResource("RectangleShape2D_ttip5")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=690857448]
+position = Vector2(646, 308)
+shape = SubResource("RectangleShape2D_toidv")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=551331904]
+position = Vector2(647, 750)
+gizmo_extents = 71.4

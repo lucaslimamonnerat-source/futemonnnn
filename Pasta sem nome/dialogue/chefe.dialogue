@@ -1,7 +1,9 @@
+using DialogueState
+
 ~ start
-if State.chefeFala == 0:
-	set State.chefeFala = 1
-	set State.validade = 1
+if DialogueState.chefeFala == 0:
+	set DialogueState.chefeFala = 1
+	set DialogueState.validade = 1
 	Fred: Olá Milena, li seu relatório sobre a investigação.
 	Fred: É bem promissor de fato, mas não posso liberar divulgação em mais provas.
 	Fred: Por favor, vá até Vila Nula e descubra mais sobre o...

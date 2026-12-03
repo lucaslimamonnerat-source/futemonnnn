@@ -1,11 +1,12 @@
 [gd_scene format=3 uid="uid://cu4x46lljdffy"]
 
-[ext_resource type="Texture2D" uid="uid://cx7sh5gf7nmci" path="res://sprites/Cenario/historietas.png" id="1_kigmi"]
 [ext_resource type="Script" uid="uid://bnihhjjl6octk" path="res://scripts/options.gd" id="1_oiqld"]
 [ext_resource type="FontFile" uid="uid://bj8ekx5a0ddov" path="res://sprites/fonts/GrapeSoda.ttf" id="2_oiqld"]
+[ext_resource type="Texture2D" uid="uid://cg3k42bwmofcy" path="res://sprites/images.jpg" id="2_u0syw"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_475nj"]
-texture = ExtResource("1_kigmi")
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xoif4"]
+texture = ExtResource("2_u0syw")
+modulate_color = Color(1, 1, 1, 0.23921569)
 
 [sub_resource type="Theme" id="Theme_hvqmn"]
 
@@ -79,12 +80,11 @@ cor_focado = null
 deslocamento_esquerda = null
 tempo_animacao = null
 
-[node name="Panel" type="Panel" parent="." unique_id=105140642]
-custom_minimum_size = Vector2(1400, 703)
+[node name="Panel" type="Panel" parent="." unique_id=1749694105]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-theme_override_styles/panel = SubResource("StyleBoxTexture_475nj")
+offset_right = 1278.1727
+offset_bottom = 725.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_xoif4")
 
 [node name="BotaoResolucao" type="OptionButton" parent="." unique_id=1682261256]
 layout_mode = 0

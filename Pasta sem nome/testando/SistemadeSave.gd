@@ -37,6 +37,7 @@ func save_game():
 		print("AVISO: Jogador não encontrado no grupo 'player'")
 	
 	game_data["current_scene"] = get_tree().current_scene.scene_file_path
+	game_data["dialogue_state"] = DialogueState.get_save_data()   # <-- novo
 	
 	var file = FileAccess.open(save_path, FileAccess.WRITE)
 	if file:
@@ -62,9 +63,9 @@ func load_game():
 		print("Erro ao ler arquivo de save em: ", save_path)
 		return
 	
-	# Sinaliza que estamos carregando um save e define a posição a ser usada
+	# Restaura as variáveis de diálogo (o .get evita erro com saves antigos)
+	DialogueState.load_save_data(game_data.get("dialogue_state", {}))   # <-- novo
+
 	Game.is_loading_save = true
 	Game.saved_player_position = game_data["player_position"]
-	
-	# Troca para a cena salva
 	get_tree().change_scene_to_file(game_data["current_scene"])
