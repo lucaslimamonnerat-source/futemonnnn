@@ -14663,7 +14663,7 @@ size = Vector2(194.25, 26.25)
 size = Vector2(20, 17)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_86ap7"]
-radius = 262.8938
+radius = 497.3369
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6rex0"]
 
@@ -14678,7 +14678,7 @@ tile_set = SubResource("TileSet_86ap7")
 
 [node name="player" parent="." unique_id=1550785553 instance=ExtResource("3_pdsfl")]
 z_index = 1000
-position = Vector2(-14, -351)
+position = Vector2(-123, -337)
 scale = Vector2(2.1002877, 2.1002877)
 atualPlayer = "Milena"
 VELOCIDADE = 100
@@ -14929,7 +14929,6 @@ shape = SubResource("RectangleShape2D_th8uf")
 [node name="Porta" parent="." unique_id=837879500 instance=ExtResource("13_pdsfl")]
 position = Vector2(-228, -322)
 rotation = -1.5416353
-cena_destino = "res://scenes/inicio.tscn"
 
 [node name="Chefe" parent="." unique_id=1349373060 instance=ExtResource("14_olbdh")]
 position = Vector2(249, -437.00003)
@@ -14939,7 +14938,7 @@ scale = Vector2(0.07841767, 0.07841767)
 dialogue_resource = ExtResource("16_olbdh")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Chefe/Actionable" unique_id=45845639]
-position = Vector2(25.504452, 841.64734)
+position = Vector2(-1.9073486e-06, 446.32828)
 shape = SubResource("CircleShape2D_86ap7")
 
 [node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=836508519]
@@ -14947,10 +14946,11 @@ position = Vector2(-152, -330)
 script = ExtResource("17_ddv6l")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1560679441]
+position = Vector2(-20, 1)
 shape = SubResource("RectangleShape2D_6rex0")
 
 [node name="npc" parent="." unique_id=773783968 instance=ExtResource("18_wetde")]
-position = Vector2(200, -340)
+position = Vector2(-18.999985, -173.00005)
 scale = Vector2(1.31, 1.31)
 
 [node name="Actionable" parent="npc" unique_id=1657978680 instance=ExtResource("15_ddv6l")]

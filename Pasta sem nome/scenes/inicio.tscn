@@ -5134,6 +5134,14 @@ size = Vector2(16.915524, 53.58863)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_86ap7"]
 size = Vector2(19, 19)
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_80cng"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"porta",
+"speed": 2.0
+}]
+
 [node name="Inicio" type="Node2D" unique_id=983243086]
 script = ExtResource("1_miq2r")
 
@@ -5271,3 +5279,10 @@ autoplay = true
 bus = &"Music"
 playback_type = 1
 parameters/looping = false
+
+[node name="portapprtnews" type="StaticBody2D" parent="." unique_id=1053139954]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="portapprtnews" unique_id=31836766]
+position = Vector2(-241, 169)
+sprite_frames = SubResource("SpriteFrames_80cng")
+animation = &"porta"

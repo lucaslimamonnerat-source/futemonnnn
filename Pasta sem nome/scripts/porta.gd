@@ -1,29 +1,24 @@
 extends Area2D
 
-@export var cena_destino: String = ""   # será sobrescrito automaticamente
-var marker_saida: Marker2D = null
+# Usada só se o jogo começar dentro do escritório (sem cena anterior salva)
+@export_file("*.tscn") var cena_padrao: String = "res://scenes/sequenciaMilena/cidadelaDoMal.tscn"
+
+var cena_destino: String = ""
 var player_perto = false
-var sou_porta_de_fora = false
+
 
 func _ready():
 	var cena_atual = get_tree().current_scene.scene_file_path
-	sou_porta_de_fora = (cena_atual == "res://scenes/inicio.tscn")
-	print(">>> Porta _ready. Cena atual: ", cena_atual, " -> sou_porta_de_fora=", sou_porta_de_fora)
+	print(">>> Porta de dentro _ready. Cena atual: ", cena_atual)
 
-	if sou_porta_de_fora and has_node("frentedaporta"):
-		marker_saida = $frentedaporta
-		print("   Marker encontrado! Posição global: ", marker_saida.global_position)
+	# Volta para a cena de onde o player veio
+	if Game.cena_anterior != "":
+		cena_destino = Game.cena_anterior
 	else:
-		print("   Sem marker (ou não é porta de fora).")
+		cena_destino = cena_padrao
+	print("   cena_destino = ", cena_destino, " | porta de retorno = ", Game.porta_retorno)
 
-	# Define destino
-	if sou_porta_de_fora:
-		cena_destino = "res://scenes/Dentro.tscn"
-	else:
-		cena_destino = "res://scenes/inicio.tscn"
-	print("   cena_destino = ", cena_destino)
-
-	# Garante que o sprite da porta comece invisível ao iniciar a cena
+	# Sprite da porta começa invisível
 	if has_node("CasaWip"):
 		$CasaWip.visible = false
 
@@ -33,13 +28,15 @@ func _ready():
 	if not body_exited.is_connected(_on_body_exited):
 		body_exited.connect(_on_body_exited)
 
-	print("cena_destino definido para: ", cena_destino)
 
 func abrir_porta():
-	# Torna o sprite visível apenas no momento em que o player interage
+	# Mostra o sprite só quando o player interage
 	if has_node("CasaWip"):
 		$CasaWip.visible = true
+		if $CasaWip is AnimatedSprite2D:
+			$CasaWip.play()
 		print("Sprite da porta ativado/exibido.")
+
 
 func _on_body_entered(body):
 	print(">>> Corpo detectado na área da porta: ", body.name)
@@ -51,24 +48,18 @@ func _on_body_entered(body):
 	else:
 		print("   Ignorado: O corpo não é o player.")
 
+
 func _on_body_exited(body):
 	if body.is_in_group("player"):
 		player_perto = false
 		body.porta_proxima = null
 		print("   Player afastou-se da porta.")
 
+
 func preparar_transicao():
-	var cena_atual = get_tree().current_scene.scene_file_path
-	print(">>> Porta.preparar_transicao. sou_porta_de_fora=", sou_porta_de_fora)
-	if sou_porta_de_fora:
-		# Estamos ENTRANDO na casa: guarda ponto de retorno
-		Game.ponto_retorno = marker_saida.global_position if marker_saida else global_position
-		Game.cena_anterior = cena_atual
-		Game.vindo_da_casa = false
-		print("   Salvando ponto_retorno: ", Game.ponto_retorno)
-	else:
-		# Estamos SAINDO da casa: define posição pendente para o jogador
-		Game.pending_player_position = Game.ponto_retorno
-		Game.has_pending_position = true
-		Game.vindo_da_casa = true  
-		print("   Definindo pending_position = ", Game.pending_player_position)
+	print(">>> Porta de dentro.preparar_transicao")
+	# SAINDO do prédio: a porta de fora (pelo Game.porta_retorno)
+	# coloca o player em cima do Marker2D dela quando a cena carregar
+	Game.vindo_da_casa = true
+	Game.has_pending_position = false
+	print("   Voltando para ", cena_destino, " pela porta ", Game.porta_retorno)

@@ -19,7 +19,7 @@ script = ExtResource("1_yxilm")
 [node name="ShadowPlayer" parent="." unique_id=2006692589 instance=ExtResource("1_krot7")]
 position = Vector2(644.00006, 202.00002)
 scale = Vector2(0.18197225, 0.18197225)
-ir = "escritorio.tscn"
+ir = "cidadeladomal.tscn"
 personagem = "Milena"
 
 [node name="MilenaIdleAnimation" type="Sprite2D" parent="ShadowPlayer" unique_id=1996556983]

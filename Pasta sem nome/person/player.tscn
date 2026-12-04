@@ -4,7 +4,7 @@
 [ext_resource type="AudioStream" uid="uid://bq0c0hkhxu83p" path="res://efeitosonoros/player_walking.mp3" id="9_4cgrj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4cgrj"]
-size = Vector2(6, 6.5)
+size = Vector2(6, 4.25)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_86ap7"]
 
@@ -12,7 +12,7 @@ size = Vector2(6, 6.5)
 script = ExtResource("1_hi1in")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1747656750]
-position = Vector2(0, 3)
+position = Vector2(0, 4.125)
 shape = SubResource("RectangleShape2D_4cgrj")
 
 [node name="Direction" type="Marker2D" parent="." unique_id=485724777]
