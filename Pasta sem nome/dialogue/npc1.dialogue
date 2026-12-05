@@ -1,0 +1,14 @@
+~ start
+Nathan: Bom dia Milena. Como vai?
+- Desculpa, tô atrasada
+	Nathan: Ah, tudo bem. Até mais tarde então...
+- Eae, tudo certo
+	Milena: Ah, acho que bem. Só o trabalho me sobrecarregando, como sempre haha.
+	Nathan: Entendo bem haha. Deveriamos marcar algo algum dia.
+	- Claro
+		Milena: Podemos ver depois, mas agora tenho que ir que tô atrasada. Até mais.
+		Nathan: Até mais. A gente vai se falando.
+	- É...
+		Milena: MEU DEUS olha a hora. Tenho que ir, até.
+		Nathan: Ah, tchau então...
+=> END

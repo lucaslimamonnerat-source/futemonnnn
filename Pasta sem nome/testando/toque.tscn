@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dfupopqyapb6y"]
+
+[ext_resource type="Script" uid="uid://nd7ivmrxshh7" path="res://scripts/toque.gd" id="1_vpqea"]
+
+[node name="Toque" type="Area2D" unique_id=146398648]
+script = ExtResource("1_vpqea")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

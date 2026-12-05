@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cq7gfkkldb1a4"
+path="res://.godot/imported/caminhoerrado.dialogue-a881e04b7ed404f3f14a1e2361f099e3.tres"
+
+[deps]
+
+source_file="res://dialogue/caminhoerrado.dialogue"
+dest_files=["res://.godot/imported/caminhoerrado.dialogue-a881e04b7ed404f3f14a1e2361f099e3.tres"]
+
+[params]
+
+defaults=true

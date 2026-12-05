@@ -5,6 +5,7 @@ extends CharacterBody2D
 @onready var playerBatendoAudioStream = $playerbatendo
 @export var atualPlayer = ""
 
+
 # Áudios dos terrenos
 var grass_audio = preload("res://efeitosonoros/player_walking.mp3")
 var concrete_audio = preload("res://efeitosonoros/12_Step_wood_03.wav")
@@ -27,6 +28,9 @@ var inventory = Inv.items
 @onready var marcado: Marker2D = $Direction
 var targetPosition: Vector2
 
+func _on_dialogue_ended(_resource: DialogueResource) -> void:
+	podeAndar = 1
+
 func _ready():
 	State.playerAtual = atualPlayer
 	randomize()
@@ -43,6 +47,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				Inv.picked(actionables[0].item_name)
 				inventory = Inv.items
 			return
+	DialogueManager.dialogue_ended.connect(_on_dialogue_ended)
 
 func entrou_no_mato(mato):
 	matos.append(mato)
@@ -192,3 +197,34 @@ func update_walking_audio(new_audio):
 		if was_playing:
 			playerWalkingAudioStream.stop()
 			playerWalkingAudioStream.play()
+
+func voltar() -> void:
+	podeAndar = 0 # Bloqueia o controle manual do jogador
+	
+	# Configura direção e animação para a esquerda (1 tile = title_size)
+	input_dir = Vector2(-1, 0)
+	situationAtual = "idleL"
+	$animaco.flip_h = true
+	$animaco.play("run")
+	marcado.position.x = -5
+	marcado.position.y = -5
+	
+	# Verifica colisão antes de mover (igual na sua função move)
+	var colisao = move_and_collide(input_dir * title_size, true)
+	if not colisao:
+		moving = true
+		if !playerWalkingAudioStream.playing:
+			playerWalkingAudioStream.play()
+			
+		var destino = position + input_dir * title_size
+		var duracao = float(title_size) / float(VELOCIDADE)
+		
+		var tween = create_tween()
+		tween.tween_property(self, "position", destino, duracao)
+		await tween.finished # Espera o passo terminar antes de seguir o diálogo
+		
+		moving = false
+		if playerWalkingAudioStream.playing:
+			playerWalkingAudioStream.stop()
+	
+	$animaco.play(situationAtual)
