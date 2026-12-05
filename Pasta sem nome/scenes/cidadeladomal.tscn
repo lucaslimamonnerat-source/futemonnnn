@@ -14,6 +14,10 @@
 [ext_resource type="Script" uid="uid://coj3630w17ssh" path="res://scenes/sequenciaMilena/pprt_portas.gd" id="12_3ygio"]
 [ext_resource type="Texture2D" uid="uid://dk2vpo46ur0nj" path="res://sprites/novos/portas.png" id="13_ftdy8"]
 [ext_resource type="Texture2D" uid="uid://betyb4eqxhd0t" path="res://sprites/Cenario/Arvorezona.png" id="14_13r7a"]
+[ext_resource type="PackedScene" uid="uid://ccpte13q7bxjf" path="res://testando/puxar.tscn" id="15_unk35"]
+[ext_resource type="Resource" uid="uid://cndg54ghgpm6m" path="res://dialogue/comecoCidade.dialogue" id="16_kbpa6"]
+[ext_resource type="PackedScene" uid="uid://dl6m5whyo5cli" path="res://scenes/actions/actionable.tscn" id="17_anlmb"]
+[ext_resource type="Resource" uid="uid://njrjjrwguvt2" path="res://dialogue/padaria.dialogue" id="18_cp4r3"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_iht2d"]
 texture = ExtResource("1_d4h1n")
@@ -2699,6 +2703,9 @@ texture = ExtResource("14_13r7a")
 [sub_resource type="TileSet" id="TileSet_2kdwy"]
 sources/0 = SubResource("TileSetAtlasSource_unk35")
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_1iice"]
+radius = 29.427877
+
 [node name="CidadelaDoMal" type="Node2D" unique_id=388296857]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=857025188]
@@ -2814,7 +2821,10 @@ rotation = -0.5014508
 scale = Vector2(0.6666667, 0.6666667)
 skew = 1.5690356
 zoom = Vector2(4, 4)
-limit_enabled = false
+limit_left = 5
+limit_top = 10
+limit_right = 1050
+limit_bottom = 660
 position_smoothing_enabled = true
 position_smoothing_speed = 8.0
 
@@ -2945,3 +2955,17 @@ animation = &"casadelaporta"
 
 [node name="TileMapLayer2" type="TileMapLayer" parent="." unique_id=909668525]
 tile_set = SubResource("TileSet_2kdwy")
+
+[node name="Puxar" parent="." unique_id=1464245305 instance=ExtResource("15_unk35")]
+dialogue_resource = ExtResource("16_kbpa6")
+
+[node name="Actionable" parent="." unique_id=886247892 instance=ExtResource("17_anlmb")]
+position = Vector2(489, 519)
+dialogue_resource = ExtResource("18_cp4r3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Actionable" unique_id=90719864]
+position = Vector2(1, 22)
+shape = SubResource("CircleShape2D_1iice")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=307122269]
+position = Vector2(593, 10)

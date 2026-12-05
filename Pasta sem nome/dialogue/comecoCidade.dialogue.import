@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cndg54ghgpm6m"
+path="res://.godot/imported/comecoCidade.dialogue-117a127ad27411b79dbdb3d7de9e8087.tres"
+
+[deps]
+
+source_file="res://dialogue/comecoCidade.dialogue"
+dest_files=["res://.godot/imported/comecoCidade.dialogue-117a127ad27411b79dbdb3d7de9e8087.tres"]
+
+[params]
+
+defaults=true

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://c20r6xst0qgiv"
+path="res://.godot/imported/comecoEscritorio.dialogue-13b83b1f09bdfa5ca1ac2172270201fe.tres"
+
+[deps]
+
+source_file="res://dialogue/comecoEscritorio.dialogue"
+dest_files=["res://.godot/imported/comecoEscritorio.dialogue-13b83b1f09bdfa5ca1ac2172270201fe.tres"]
+
+[params]
+
+defaults=true

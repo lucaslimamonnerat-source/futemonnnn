@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://njrjjrwguvt2"
+path="res://.godot/imported/padaria.dialogue-de74f4b9595c7b08812de5dc1db0b7aa.tres"
+
+[deps]
+
+source_file="res://dialogue/padaria.dialogue"
+dest_files=["res://.godot/imported/padaria.dialogue-de74f4b9595c7b08812de5dc1db0b7aa.tres"]
+
+[params]
+
+defaults=true

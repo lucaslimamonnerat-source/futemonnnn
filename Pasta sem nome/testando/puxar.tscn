@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://ccpte13q7bxjf"]
+
+[ext_resource type="Script" uid="uid://coe3v547t5ncc" path="res://scripts/puxar.gd" id="1_8f8k4"]
+
+[node name="Puxar" type="Area2D" unique_id=1464245305]
+script = ExtResource("1_8f8k4")
