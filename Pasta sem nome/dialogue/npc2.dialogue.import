@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://jmft56r0076q"
+path="res://.godot/imported/npc2.dialogue-cbe64a74cf021a043235365c2c96f680.tres"
+
+[deps]
+
+source_file="res://dialogue/npc2.dialogue"
+dest_files=["res://.godot/imported/npc2.dialogue-cbe64a74cf021a043235365c2c96f680.tres"]
+
+[params]
+
+defaults=true

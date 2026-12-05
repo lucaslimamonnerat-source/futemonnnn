@@ -1,0 +1,9 @@
+~ start
+do ir()
+Sora: Bom dia, Milena. O Chefe tá te procurando, melhor ir lá logo.
+Milena: Bom dia. O que ele quer agora?
+Sora: Pelo que eu fiquei sabendo tem haver com aquela matéria que você queria escrever.
+Milena: Finalmente um pouco de reconhecimento nessa espelunca. Vou lá falar com ele, obrigada.
+Sora: Disponha. Boa sorte lá.
+do voltar()
+=> END

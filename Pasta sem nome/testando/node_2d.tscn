@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://c1ssgl35wrngj"]
+
+[ext_resource type="PackedScene" uid="uid://dgflxkxd784is" path="res://scenes/npcs/npc2.tscn" id="1_jstxi"]
+[ext_resource type="PackedScene" uid="uid://ccpte13q7bxjf" path="res://testando/puxar.tscn" id="2_luqwh"]
+[ext_resource type="Resource" uid="uid://jmft56r0076q" path="res://dialogue/npc2.dialogue" id="3_3mxfo"]
+
+[node name="Node2D" type="Node2D" unique_id=243715479]
+
+[node name="npc" parent="." unique_id=773783968 instance=ExtResource("1_jstxi")]
+position = Vector2(115, 42)
+
+[node name="Puxar" parent="." unique_id=1464245305 instance=ExtResource("2_luqwh")]
+dialogue_resource = ExtResource("3_3mxfo")

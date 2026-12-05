@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cc6m08mqc7lek"
+path="res://.godot/imported/npc2_stand.dialogue-52f26ca162fc92ed575764ff001c7aa0.tres"
+
+[deps]
+
+source_file="res://dialogue/npc2_stand.dialogue"
+dest_files=["res://.godot/imported/npc2_stand.dialogue-52f26ca162fc92ed575764ff001c7aa0.tres"]
+
+[params]
+
+defaults=true

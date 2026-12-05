@@ -17,8 +17,10 @@
 [ext_resource type="PackedScene" uid="uid://dl6m5whyo5cli" path="res://scenes/actions/actionable.tscn" id="15_ddv6l"]
 [ext_resource type="Resource" uid="uid://b7fkkrdu5hnmv" path="res://dialogue/chefe.dialogue" id="16_olbdh"]
 [ext_resource type="Script" uid="uid://cixth7o4opc8" path="res://scripts/passa.gd" id="17_ddv6l"]
-[ext_resource type="PackedScene" uid="uid://brce2wawbh4kc" path="res://scenes/npcs/npc.tscn" id="18_wetde"]
-[ext_resource type="Resource" uid="uid://dv2x6ufbleyby" path="res://dialogue/npc.dialogue" id="19_fhdqw"]
+[ext_resource type="PackedScene" uid="uid://dgflxkxd784is" path="res://scenes/npcs/npc2.tscn" id="18_tftrl"]
+[ext_resource type="PackedScene" uid="uid://ccpte13q7bxjf" path="res://testando/puxar.tscn" id="19_fhdqw"]
+[ext_resource type="Resource" uid="uid://jmft56r0076q" path="res://dialogue/npc2.dialogue" id="20_xrvi5"]
+[ext_resource type="Resource" uid="uid://cc6m08mqc7lek" path="res://dialogue/npc2_stand.dialogue" id="21_xrvi5"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jm07w"]
 texture = ExtResource("1_s8i67")
@@ -14667,7 +14669,8 @@ radius = 497.3369
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6rex0"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_xrvi5"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_1iice"]
+radius = 27.923128
 
 [node name="Escritorio" type="Node2D" unique_id=1397630322]
 
@@ -14949,14 +14952,17 @@ script = ExtResource("17_ddv6l")
 position = Vector2(-20, 1)
 shape = SubResource("RectangleShape2D_6rex0")
 
-[node name="npc" parent="." unique_id=773783968 instance=ExtResource("18_wetde")]
-position = Vector2(-18.999985, -173.00005)
-scale = Vector2(1.31, 1.31)
+[node name="npc2" parent="." unique_id=773783968 instance=ExtResource("18_tftrl")]
+position = Vector2(-29, -119)
+scale = Vector2(1.2197332, 1.2197332)
 
-[node name="Actionable" parent="npc" unique_id=1657978680 instance=ExtResource("15_ddv6l")]
-dialogue_resource = ExtResource("19_fhdqw")
+[node name="Puxar" parent="npc2" unique_id=1464245305 instance=ExtResource("19_fhdqw")]
+dialogue_resource = ExtResource("20_xrvi5")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="npc/Actionable" unique_id=892056544]
-position = Vector2(1, 0)
-scale = Vector2(2.3243127, 2.3243127)
-shape = SubResource("CircleShape2D_xrvi5")
+[node name="Actionable" parent="." unique_id=1701164663 instance=ExtResource("15_ddv6l")]
+position = Vector2(-29, -119)
+scale = Vector2(1.2197332, 1.2197332)
+dialogue_resource = ExtResource("21_xrvi5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Actionable" unique_id=1865071710]
+shape = SubResource("CircleShape2D_1iice")
