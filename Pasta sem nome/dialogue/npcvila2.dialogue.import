@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://ho2ift6d03ic"
+path="res://.godot/imported/npcvila2.dialogue-d0c439e65eaa4971d9dd146f7fcaf43f.tres"
+
+[deps]
+
+source_file="res://dialogue/npcvila2.dialogue"
+dest_files=["res://.godot/imported/npcvila2.dialogue-d0c439e65eaa4971d9dd146f7fcaf43f.tres"]
+
+[params]
+
+defaults=true

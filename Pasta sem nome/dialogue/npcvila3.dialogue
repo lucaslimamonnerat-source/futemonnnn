@@ -1,0 +1,26 @@
+~ start
+if DialogueState.npcLiberado == 1:
+	Milena: Boa tarde...
+	Senhora 3: Já disse que não quero papo.
+	Milena: A Senhora 2 disse que você sabe algo sobre o Corpo Seco.
+	Senhora 3: Aquela vaca... Ok, essa é a última vez que ajudo alguém da sua laia. Me fala o que você quer.
+	- Aparência
+		Milena: Como ele se parece.
+		Senhora 3: Um cádaver que anda. Nunca encarei mais que isso. Dizem que encarar ele de mais te enloquece.
+	- Horário de encontro
+		Senhora 3: O Corpo Seco não suporta a luz do dia, Milena. De manhã ou à tarde você só vai achar galho seco e terra batida.
+		Milena: Então ele aparece logo que escurece?
+		Senhora 3: Não. Ele espera a madrugada firmar, bem na hora morta, entre três e quatro da manhã.
+		Senhora 3: Você vai saber que ele está perto quando a neblina baixar e os grilos calarem de repente.
+		Senhora 3: Era só isso?
+		- Perguntar sobre esperar com ela.
+			Milena: Será que eu poderia ficar na sua casa enquanto espero a noite chegar?
+			Senhora 3: É muita folgada mesmo. Tá tá, mas vai lhe custar 4 moedas.
+			Milena: Feito.
+			Senhora 3: Ótimo, vá na casa ao lado. Durma lá e se prepare para a noite. Também tem uma lanterna lá dentro. Vai precisar.
+			set DialogueState.casaLiberada = 1
+			do DialogueState.objetivo_atual = "> Durma na casa até a Madrugada."
+else:
+	Milena: Boa tarde...
+	Senhora 3: Vaza daqui jornalista de quinta categoria.
+=> END

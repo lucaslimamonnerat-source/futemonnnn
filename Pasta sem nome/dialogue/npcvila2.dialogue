@@ -1,0 +1,15 @@
+~ start
+Milena: Com licença senhora. Vim aqui fazer perguntas sobre...
+Senhora 2: O Corpo Seco né?
+Milena: Ah... Sim senhora.
+Senhora 2: Não é a primeira, e provavelmente não vai ser a última.
+Milena: Outras pessoas vieram em busca dele?
+Senhora 2: Muitos infelizes. Poucos sobreviveram, e os que voltaram pra casa já não eram os mesmos. Aquele maldito traumatiza qualquer um.
+Milena: E tem alguma dica que a senhora tem para caso eu o encontre?
+Senhora 2: Hmpf. Se você está perguntando isso, já está com metade do pé na cova.
+Senhora2: Faca e chumbo não adiantam contra quem nem a terra quis aceitar. Se ele vier para cima, você precisa de fogo, uma tocha acesa.
+Milena: Fogo?
+Senhora 2: O fogo afasta a carcaça dele, uma eternidade abaixo da terra fez o temer a luz. Nunca encare ele de mãos vazias.
+Senhora 2: a Senhora 3 sabe mais sobre. Pergunte a ela e talvez até uma ajude você ganhe.
+set DialogueState.npcLiberado = 1
+=> END

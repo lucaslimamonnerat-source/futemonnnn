@@ -14,6 +14,8 @@ var aposta = 0
 var ganhou = false
 var entradaCidade = 0
 var objetivoAtual = ""
+var casaLiberada = 0
+var npcLiberado = 0
 
 signal objetivo_mudou(novo_objetivo: String)
 

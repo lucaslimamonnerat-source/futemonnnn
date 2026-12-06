@@ -16,6 +16,13 @@
 [ext_resource type="Resource" uid="uid://cyxe72i7sdsrn" path="res://dialogue/chegadaVila.dialogue" id="15_rcddy"]
 [ext_resource type="Texture2D" uid="uid://ph2rc04p70hs" path="res://sprites/novos/vila - Copia.png" id="15_wnybt"]
 [ext_resource type="PackedScene" uid="uid://dtcfc31hscsqj" path="res://scenes/objetivo.tscn" id="16_wnybt"]
+[ext_resource type="PackedScene" uid="uid://dgflxkxd784is" path="res://scenes/npcs/npc2.tscn" id="17_xu8eu"]
+[ext_resource type="PackedScene" uid="uid://dl6m5whyo5cli" path="res://scenes/actions/actionable.tscn" id="18_4lixn"]
+[ext_resource type="Script" uid="uid://dv426afkdyb7h" path="res://scenes/static_body_2d_2.gd" id="19_4lixn"]
+[ext_resource type="Resource" uid="uid://d1t0b3eiwaec0" path="res://dialogue/npcvila3.dialogue" id="19_6ahex"]
+[ext_resource type="Resource" uid="uid://cgjfjqfofnwo4" path="res://dialogue/npcvila1.dialogue" id="20_7w3pu"]
+[ext_resource type="Texture2D" uid="uid://db6boj2qlak4f" path="res://sprites/novos/pncs.png" id="20_gqmhq"]
+[ext_resource type="Resource" uid="uid://ho2ift6d03ic" path="res://dialogue/npcvila2.dialogue" id="21_gqmhq"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pmfei"]
 texture = ExtResource("11_pmfei")
@@ -19767,7 +19774,12 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1iice"]
-size = Vector2(176, 65.25)
+size = Vector2(124.5, 65.25)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1iice"]
+radius = 26.066345
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_frvqy"]
 
 [node name="Vila" type="Node2D" unique_id=620123297]
 
@@ -19814,6 +19826,14 @@ animation = &"runB"
 
 [node name="Panel" parent="player" unique_id=1711709439 instance=ExtResource("15_gqmhq")]
 
+[node name="Puxar" parent="." unique_id=1464245305 instance=ExtResource("14_rcddy")]
+dialogue_resource = ExtResource("15_rcddy")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=732858168]
+position = Vector2(463.00003, 437)
+scale = Vector2(0.27, 0.27)
+texture = ExtResource("15_wnybt")
+
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=702562852]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=2058140591]
@@ -19829,19 +19849,68 @@ position = Vector2(719, 329)
 shape = SubResource("RectangleShape2D_1iice")
 
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=1319947539]
-position = Vector2(334, 145)
+position = Vector2(357.25, 143)
 shape = SubResource("RectangleShape2D_1iice")
 
 [node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D" unique_id=1566153216]
-position = Vector2(223, 139.25)
+position = Vector2(188.5, 139.25)
 shape = SubResource("RectangleShape2D_1iice")
 
-[node name="Puxar" parent="." unique_id=1464245305 instance=ExtResource("14_rcddy")]
-dialogue_resource = ExtResource("15_rcddy")
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=732858168]
-position = Vector2(463.00003, 437)
-scale = Vector2(0.27, 0.27)
-texture = ExtResource("15_wnybt")
-
 [node name="HUD" parent="." unique_id=1490686676 instance=ExtResource("16_wnybt")]
+
+[node name="npc2" parent="." unique_id=333765819 instance=ExtResource("17_xu8eu")]
+position = Vector2(372, 183)
+scale = Vector2(1.7117848, 1.7117848)
+
+[node name="Actionable" parent="npc2" unique_id=1342225804 instance=ExtResource("18_4lixn")]
+dialogue_resource = ExtResource("19_6ahex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="npc2/Actionable" unique_id=97237797]
+shape = SubResource("CircleShape2D_1iice")
+
+[node name="Sprite2D" type="Sprite2D" parent="npc2" unique_id=325522436]
+position = Vector2(-0.5924225, -7.7014236)
+scale = Vector2(0.135, 0.135)
+texture = ExtResource("20_gqmhq")
+hframes = 4
+frame = 1
+
+[node name="npc3" parent="." unique_id=1359670827 instance=ExtResource("17_xu8eu")]
+position = Vector2(164, 372)
+scale = Vector2(1.7117848, 1.7117848)
+
+[node name="Actionable" parent="npc3" unique_id=1549052293 instance=ExtResource("18_4lixn")]
+dialogue_resource = ExtResource("20_7w3pu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="npc3/Actionable" unique_id=766395533]
+shape = SubResource("CircleShape2D_1iice")
+
+[node name="Sprite2D" type="Sprite2D" parent="npc3" unique_id=76756391]
+position = Vector2(0, -6.5165863)
+scale = Vector2(0.135, 0.135)
+texture = ExtResource("20_gqmhq")
+hframes = 4
+
+[node name="npc5" parent="." unique_id=93190973 instance=ExtResource("17_xu8eu")]
+position = Vector2(688, 365)
+scale = Vector2(1.7117848, 1.7117848)
+
+[node name="Actionable" parent="npc5" unique_id=1492473232 instance=ExtResource("18_4lixn")]
+dialogue_resource = ExtResource("21_gqmhq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="npc5/Actionable" unique_id=1805595787]
+shape = SubResource("CircleShape2D_1iice")
+
+[node name="Sprite2D" type="Sprite2D" parent="npc5" unique_id=1231185525]
+position = Vector2(-1.1848373, -6.5165863)
+scale = Vector2(0.135, 0.135)
+texture = ExtResource("20_gqmhq")
+hframes = 4
+frame = 2
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=361880335]
+script = ExtResource("19_4lixn")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="StaticBody2D2" unique_id=738428451]
+position = Vector2(269, 177)
+shape = SubResource("RectangleShape2D_frvqy")
