@@ -1,6 +1,17 @@
 [gd_scene format=3 uid="uid://dtcfc31hscsqj"]
 
+[ext_resource type="FontFile" uid="uid://db377vhd2sd2x" path="res://sprites/fonts/pokemon_pixel_font.ttf" id="1_12cpa"]
+[ext_resource type="Script" uid="uid://csuvt6c0g4bv1" path="res://scripts/objetivo.gd" id="1_ixotn"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ftdy8"]
+font = ExtResource("1_12cpa")
+font_size = 28
+shadow_size = 3
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(0.995, 1)
+
 [node name="HUD" type="CanvasLayer" unique_id=1490686676]
+script = ExtResource("1_ixotn")
 
 [node name="Control" type="Control" parent="." unique_id=2139835439]
 layout_mode = 3
@@ -17,4 +28,6 @@ offset_bottom = 40.0
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
+scale = Vector2(1.3481705, 1.3481705)
 text = "Objetivo > Descobrir o Brasil"
+label_settings = SubResource("LabelSettings_ftdy8")

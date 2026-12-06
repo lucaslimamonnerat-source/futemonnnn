@@ -3,4 +3,5 @@ if DialogueState.entradaCidade == 0:
 	set DialogueState.entradaCidade = 1
 	Milena: Droga, acordei atrasada de novo.
 	Milena: Preciso chegar logo na PPRT News. Se não o chefe reclama.
+	set DialogueState.objetivoAtual = "> Ir para o trabalho."
 => END
