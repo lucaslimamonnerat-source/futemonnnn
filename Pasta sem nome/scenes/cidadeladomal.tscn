@@ -2,6 +2,9 @@
 
 [ext_resource type="Texture2D" uid="uid://cs23j5alfe25" path="res://sprites/novos/cidade.png" id="1_d4h1n"]
 [ext_resource type="PackedScene" uid="uid://dhuw5npy0udy7" path="res://person/player.tscn" id="2_13r7a"]
+[ext_resource type="Texture2D" uid="uid://c2pfg2w4h3w6w" path="res://sprites/novos/pontoDeonibus.png" id="2_cp4r3"]
+[ext_resource type="Script" uid="uid://b2su00qqb65lw" path="res://scenes/moedinha.gd" id="3_3i8gx"]
+[ext_resource type="FontFile" uid="uid://db377vhd2sd2x" path="res://sprites/fonts/pokemon_pixel_font.ttf" id="3_dswuq"]
 [ext_resource type="PackedScene" uid="uid://xebp7gqm6ufl" path="res://scenes/actions/menu.tscn" id="3_unk35"]
 [ext_resource type="PackedScene" uid="uid://cowkk0ukxb8fl" path="res://scenes/actions/Inventory.tscn" id="4_kbpa6"]
 [ext_resource type="Texture2D" uid="uid://dw37t765fxc7v" path="res://sprites/Milena2.0/MilenaIdleAnimation.png" id="5_grqm0"]
@@ -18,10 +21,7 @@
 [ext_resource type="Resource" uid="uid://cndg54ghgpm6m" path="res://dialogue/comecoCidade.dialogue" id="16_kbpa6"]
 [ext_resource type="PackedScene" uid="uid://dl6m5whyo5cli" path="res://scenes/actions/actionable.tscn" id="17_anlmb"]
 [ext_resource type="Resource" uid="uid://njrjjrwguvt2" path="res://dialogue/padaria.dialogue" id="18_cp4r3"]
-[ext_resource type="PackedScene" uid="uid://dfupopqyapb6y" path="res://testando/toque.tscn" id="19_cp4r3"]
-[ext_resource type="Resource" uid="uid://cq7gfkkldb1a4" path="res://dialogue/caminhoerrado.dialogue" id="20_s3l4q"]
-[ext_resource type="PackedScene" uid="uid://brce2wawbh4kc" path="res://scenes/npcs/npc.tscn" id="21_3i8gx"]
-[ext_resource type="Resource" uid="uid://d13v72nhw7c8o" path="res://dialogue/npc1.dialogue" id="22_dswuq"]
+[ext_resource type="Resource" uid="uid://d0ag8qlmmwowh" path="res://dialogue/pontodeonibus.dialogue" id="20_s3l4q"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_iht2d"]
 texture = ExtResource("1_d4h1n")
@@ -2710,11 +2710,14 @@ sources/0 = SubResource("TileSetAtlasSource_unk35")
 [sub_resource type="CircleShape2D" id="CircleShape2D_1iice"]
 radius = 29.427877
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_1iice"]
-size = Vector2(37, 674)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1iakq"]
+size = Vector2(5, 48)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_frvqy"]
-radius = 27.018513
+[sub_resource type="CircleShape2D" id="CircleShape2D_80cng"]
+radius = 8.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pvp46"]
+size = Vector2(67, 26)
 
 [node name="CidadelaDoMal" type="Node2D" unique_id=388296857]
 
@@ -2727,22 +2730,6 @@ tile_set = SubResource("TileSet_toidv")
 
 [node name="CollisionShape2D8" type="CollisionShape2D" parent="colisoesgerais" unique_id=1412682205]
 position = Vector2(709.5, 68.5)
-shape = SubResource("RectangleShape2D_w33nd")
-
-[node name="CollisionShape2D24" type="CollisionShape2D" parent="colisoesgerais" unique_id=1215899570]
-position = Vector2(656.5, 68.5)
-shape = SubResource("RectangleShape2D_w33nd")
-
-[node name="CollisionShape2D25" type="CollisionShape2D" parent="colisoesgerais" unique_id=1491064805]
-position = Vector2(656.5, 11.5)
-shape = SubResource("RectangleShape2D_w33nd")
-
-[node name="CollisionShape2D26" type="CollisionShape2D" parent="colisoesgerais" unique_id=2067996725]
-position = Vector2(928, 67)
-shape = SubResource("RectangleShape2D_w33nd")
-
-[node name="CollisionShape2D27" type="CollisionShape2D" parent="colisoesgerais" unique_id=1114596546]
-position = Vector2(927, 38)
 shape = SubResource("RectangleShape2D_w33nd")
 
 [node name="CollisionShape2D9" type="CollisionShape2D" parent="colisoesgerais" unique_id=1377628994]
@@ -2841,6 +2828,19 @@ scale = Vector2(2.1002877, 2.1002877)
 atualPlayer = "Milena"
 VELOCIDADE = 100
 
+[node name="Control" type="Control" parent="player" unique_id=1982411695]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="player/Control" unique_id=266927260]
+layout_mode = 0
+offset_left = -70.874
+offset_top = -37.105
+offset_right = 79.581566
+offset_bottom = 47.64529
+theme_override_fonts/normal_font = ExtResource("3_dswuq")
+script = ExtResource("3_3i8gx")
+
 [node name="Camera2D2" type="Camera2D" parent="player" unique_id=284374243]
 position = Vector2(0.6525879, 2.0007782)
 rotation = -0.5014508
@@ -2848,8 +2848,8 @@ scale = Vector2(0.6666667, 0.6666667)
 skew = 1.5690356
 zoom = Vector2(4, 4)
 limit_left = 5
-limit_top = 10
-limit_right = 1050
+limit_top = -7
+limit_right = 1329
 limit_bottom = 660
 position_smoothing_enabled = true
 position_smoothing_speed = 8.0
@@ -2857,7 +2857,7 @@ position_smoothing_speed = 8.0
 [node name="Menu" parent="player" unique_id=342042241 instance=ExtResource("3_unk35")]
 visible = false
 
-[node name="CanvasLayer" parent="player" unique_id=1132434581 instance=ExtResource("4_kbpa6")]
+[node name="CanvasLayer2" parent="player" unique_id=1132434581 instance=ExtResource("4_kbpa6")]
 
 [node name="animaco" type="AnimatedSprite2D" parent="player" unique_id=896434423]
 texture_filter = 1
@@ -2996,19 +2996,24 @@ shape = SubResource("CircleShape2D_1iice")
 [node name="Marker2D" type="Marker2D" parent="." unique_id=307122269]
 position = Vector2(593, 10)
 
-[node name="Toque" parent="." unique_id=146398648 instance=ExtResource("19_cp4r3")]
-position = Vector2(1044, 180)
+[node name="onibus" type="StaticBody2D" parent="." unique_id=895364520]
+
+[node name="Sprite2D" type="Sprite2D" parent="onibus" unique_id=440942823]
+position = Vector2(1189, 467)
+scale = Vector2(0.175, 0.175)
+texture = ExtResource("2_cp4r3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="onibus" unique_id=487496064]
+position = Vector2(1189.5, 469)
+shape = SubResource("RectangleShape2D_1iakq")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="onibus" unique_id=1443444948]
+position = Vector2(1190, 451)
+shape = SubResource("CircleShape2D_80cng")
+
+[node name="Actionable" parent="onibus" unique_id=630725144 instance=ExtResource("17_anlmb")]
 dialogue_resource = ExtResource("20_s3l4q")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Toque" unique_id=600361069]
-position = Vector2(4, 161)
-shape = SubResource("RectangleShape2D_1iice")
-
-[node name="npc" parent="." unique_id=773783968 instance=ExtResource("21_3i8gx")]
-position = Vector2(649, 202)
-
-[node name="Actionable" parent="npc" unique_id=500971119 instance=ExtResource("17_anlmb")]
-dialogue_resource = ExtResource("22_dswuq")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="npc/Actionable" unique_id=146547889]
-shape = SubResource("CircleShape2D_frvqy")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="onibus/Actionable" unique_id=1817917344]
+position = Vector2(1192, 491)
+shape = SubResource("RectangleShape2D_pvp46")

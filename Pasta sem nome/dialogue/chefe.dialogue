@@ -4,11 +4,20 @@ using DialogueState
 if DialogueState.chefeFala == 0:
 	set DialogueState.chefeFala = 1
 	set DialogueState.validade = 1
-	Fred: Olá Milena, li seu relatório sobre a investigação.
-	Fred: É bem promissor de fato, mas não posso liberar divulgação em mais provas.
-	Fred: Por favor, vá até Vila Nula e descubra mais sobre o...
-	Fred: Corpo Seco...
-	Fred: Estarei no aguardo.
+	Fred: Bom dia Milena. Atrasada em um dia tão importante.
+	Milena: Perdão Chefe, o onibus atrasou.
+	Fred: Você mora a 2 quadras daqui. Cê vem andando.
+	Milena: .....
+	Fred: Enfim, você chegou, isso que importa.
+	Fred: Li seu pedido de matéria sobre o mito do Corpo Seco. É bem interessante.
+	Milena: Porém...?
+	Fred: Não tem material suficiente. Preciso que você colete mais informação caso queira realmente aparecer em uma página do jornal.
+	Fred: Sabe de algum lugar que poderia conseguir essa informação?
+	Milena: Se o senhor permitir, eu poderia ir na Vila Nula, uma antiga vila no interior.
+	Milena: Existe uma floresta perto dessa vila, e lá é onde os boatos começaram.
+	Fred: Ótimo. Parta ainda hoje e só volte quando conseguir o material que a gente precisa.
+	Milena: Pode deixar chefe. Não vai se arrepender.
+	Fred: Assim espero...
 else:
 	Fred: Ainda aqui? Vá logo.
 => END

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bbo167pts8lq"
+path="res://.godot/imported/dinheironacaixa.dialogue-8c41ebe8d72658de093e2c0d6553b927.tres"
+
+[deps]
+
+source_file="res://dialogue/dinheironacaixa.dialogue"
+dest_files=["res://.godot/imported/dinheironacaixa.dialogue-8c41ebe8d72658de093e2c0d6553b927.tres"]
+
+[params]
+
+defaults=true

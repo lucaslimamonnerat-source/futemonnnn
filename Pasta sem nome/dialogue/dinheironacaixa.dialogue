@@ -1,0 +1,5 @@
+~ start
+set State.coins_state += 12
+Parabéns, você encontrou 12 moedas! Que conveniente!!
+
+=> END

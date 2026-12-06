@@ -1,0 +1,29 @@
+using DialogueState
+~ start
+set mostramoeda = true
+set onibusPago = false
+Aonde deseja ir hoje?
+- Vila
+	Motorista: Por favor, pague o custo mínimo da passagem.
+	Motorista: São 12 reais.
+	- Gastar
+		if State.coins_state >= 12:
+			set State.coins_state -= 12
+			set onibusPago = true
+			Motorista: Boa viagem!
+			set mostramoeda = false
+			do SceneTransition.change_scene("res://scenes/vila.tscn")
+		else:
+			set OnibusFala = 1
+			Motorista: Volte quando puder pagar.
+	- Voltar
+		Motorista: Tudo bem, até a próxima.
+- Cidadela
+	Motorista: Você já está na cidadela!
+- Twilight City
+	Infelizmente o Motorista está dormindo...
+- Sape
+	Ônibus quebrado.
+
+set mostramoeda = false
+=> END
