@@ -34,7 +34,22 @@ func _on_dialogue_ended(_resource: DialogueResource) -> void:
 func _ready():
 	State.playerAtual = atualPlayer
 	randomize()
-	print(">>> Jogador _ready. Game.vindo_da_casa=", Game.vindo_da_casa, " Game.ponto_retorno=", Game.ponto_retorno)
+	DialogueManager.dialogue_ended.connect(_on_dialogue_ended)
+	print(">>> chegou_de_onibus = ", State.chegou_de_onibus)
+	if State.chegou_de_onibus:
+		State.chegou_de_onibus = false
+		# deferred: roda no fim do frame, depois de qualquer outro script
+		# da cena que mexa na posição do player
+		_ir_para_ponto_onibus.call_deferred()
+
+func _ir_para_ponto_onibus() -> void:
+	var marker = get_tree().get_first_node_in_group("spawn_onibus")
+	print(">>> marker do onibus encontrado: ", marker)
+	if marker:
+		global_position = marker.global_position
+		var cam = get_viewport().get_camera_2d()
+		if cam:
+			cam.reset_smoothing()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("ui_accept"):
@@ -47,7 +62,6 @@ func _unhandled_input(event: InputEvent) -> void:
 				Inv.picked(actionables[0].item_name)
 				inventory = Inv.items
 			return
-	DialogueManager.dialogue_ended.connect(_on_dialogue_ended)
 
 func entrou_no_mato(mato):
 	matos.append(mato)
@@ -76,11 +90,11 @@ func interagir_com_porta():
 		porta_proxima.preparar_transicao()
 
 	await get_tree().create_timer(0.3).timeout
-	
+
 	var destino_final = cena_destino
 	if destino_final == "" and porta_proxima:
 		destino_final = porta_proxima.cena_destino
-		
+
 	print("Trocando para cena: ", destino_final)
 	if destino_final != "":
 		SceneTransition.change_scene(destino_final)
@@ -89,7 +103,7 @@ func interagir_com_porta():
 
 func _process(delta: float) -> void:
 	targetPosition = get_global_mouse_position()
-	
+
 	if Input.is_action_pressed("sair"):
 		get_tree().change_scene_to_file("res://scenes/menu_start.tscn")
 
@@ -100,7 +114,7 @@ func _process(delta: float) -> void:
 
 	if flash_light and targetPosition:
 		flash_light.look_at(targetPosition)
-	
+
 	if podeAndar == 1:
 		if moving:
 			return
@@ -157,13 +171,13 @@ func move():
 			moving = false
 			return
 		moving = true
-		
+
 		if !playerWalkingAudioStream.playing:
 			playerWalkingAudioStream.play()
-			
+
 		var destino = position + input_dir * title_size
 		var duracao = float(title_size) / float(VELOCIDADE)
-		
+
 		var tween = create_tween()
 		tween.tween_property(self, "position", destino, duracao)
 		tween.tween_callback(move_false)
@@ -176,10 +190,9 @@ func check_ground_type():
 	if not ground_detector.is_colliding():
 		return
 	var collider = ground_detector.get_collider()
-	if collider is TileMap:
-		var collision_point = ground_detector.get_collision_point()
-		var cell = collider.local_to_map(collision_point)
-		var tile_data = collider.get_cell_tile_data(0, cell)
+	if collider is TileMapLayer:
+		var cell = collider.local_to_map(collider.to_local(ground_detector.get_collision_point()))
+		var tile_data = collider.get_cell_tile_data(cell)
 		if tile_data:
 			var terrain = tile_data.get_custom_data("terrain_type")
 			match terrain:
@@ -200,7 +213,7 @@ func update_walking_audio(new_audio):
 
 func voltar() -> void:
 	podeAndar = 0 # Bloqueia o controle manual do jogador
-	
+
 	# Configura direção e animação para a esquerda (1 tile = title_size)
 	input_dir = Vector2(-1, 0)
 	situationAtual = "idleL"
@@ -208,23 +221,23 @@ func voltar() -> void:
 	$animaco.play("run")
 	marcado.position.x = -5
 	marcado.position.y = -5
-	
+
 	# Verifica colisão antes de mover (igual na sua função move)
 	var colisao = move_and_collide(input_dir * title_size, true)
 	if not colisao:
 		moving = true
 		if !playerWalkingAudioStream.playing:
 			playerWalkingAudioStream.play()
-			
+
 		var destino = position + input_dir * title_size
 		var duracao = float(title_size) / float(VELOCIDADE)
-		
+
 		var tween = create_tween()
 		tween.tween_property(self, "position", destino, duracao)
 		await tween.finished # Espera o passo terminar antes de seguir o diálogo
-		
+
 		moving = false
 		if playerWalkingAudioStream.playing:
 			playerWalkingAudioStream.stop()
-	
+
 	$animaco.play(situationAtual)

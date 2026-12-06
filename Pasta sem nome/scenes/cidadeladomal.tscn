@@ -2,8 +2,6 @@
 
 [ext_resource type="Texture2D" uid="uid://cs23j5alfe25" path="res://sprites/novos/cidade.png" id="1_d4h1n"]
 [ext_resource type="PackedScene" uid="uid://dhuw5npy0udy7" path="res://person/player.tscn" id="2_13r7a"]
-[ext_resource type="Script" uid="uid://jerdukiub2jd" path="res://scenes/moedinha.gd" id="3_3i8gx"]
-[ext_resource type="FontFile" uid="uid://db377vhd2sd2x" path="res://sprites/fonts/pokemon_pixel_font.ttf" id="3_dswuq"]
 [ext_resource type="PackedScene" uid="uid://xebp7gqm6ufl" path="res://scenes/actions/menu.tscn" id="3_unk35"]
 [ext_resource type="PackedScene" uid="uid://cowkk0ukxb8fl" path="res://scenes/actions/Inventory.tscn" id="4_kbpa6"]
 [ext_resource type="Texture2D" uid="uid://dw37t765fxc7v" path="res://sprites/Milena2.0/MilenaIdleAnimation.png" id="5_grqm0"]
@@ -2823,19 +2821,6 @@ scale = Vector2(2.1002877, 2.1002877)
 atualPlayer = "Milena"
 VELOCIDADE = 100
 
-[node name="Control" type="Control" parent="player" unique_id=1982411695]
-layout_mode = 3
-anchors_preset = 0
-
-[node name="RichTextLabel" type="RichTextLabel" parent="player/Control" unique_id=266927260]
-layout_mode = 0
-offset_left = -70.874
-offset_top = -37.105
-offset_right = 79.581566
-offset_bottom = 47.64529
-theme_override_fonts/normal_font = ExtResource("3_dswuq")
-script = ExtResource("3_3i8gx")
-
 [node name="Camera2D2" type="Camera2D" parent="player" unique_id=284374243]
 position = Vector2(0.6525879, 2.0007782)
 rotation = -0.5014508
@@ -2994,7 +2979,7 @@ position = Vector2(593, 10)
 [node name="onibus" parent="." unique_id=368180788 instance=ExtResource("21_3t66q")]
 
 [node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=1495768641]
-position = Vector2(1036, 582)
+position = Vector2(1032, 519)
 
 [node name="Sprite2D" type="Sprite2D" parent="StaticBody2D2" unique_id=1534336111]
 position = Vector2(-380.5875, 48.821247)

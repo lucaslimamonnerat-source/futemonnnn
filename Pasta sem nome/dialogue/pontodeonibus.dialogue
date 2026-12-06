@@ -4,22 +4,17 @@ set mostramoeda = true
 set onibusPago = false
 Aonde deseja ir hoje?
 - Vila
-	Motorista: Por favor, pague o custo mínimo da passagem.
-	Motorista: São 12 reais.
-	- Gastar
-		if State.coins_state >= 12:
-			set State.coins_state -= 12
-			set onibusPago = true
-			Motorista: Boa viagem!
-			set mostramoeda = false
-			do SceneTransition.change_scene("res://scenes/vila.tscn")
-		else:
-			set onibusFala = 1
-			Motorista: Volte quando puder pagar.
-	- Voltar
-		Motorista: Tudo bem, até a próxima.
+	if State.esta_em("res://scenes/vilinha.tscn"):
+		Motorista: Você já está na vila!
+	else:
+		set State.destino_onibus = "res://scenes/vilinha.tscn"
+		=>< pagar
 - Cidadela
-	Motorista: Você já está na cidadela!
+	if State.esta_em("res://scenes/cidadeladomal.tscn"):
+		Motorista: Você já está na cidadela!
+	else:
+		set State.destino_onibus = "res://scenes/cidadeladomal.tscn"
+		=>< pagar
 - Twilight City
 	Infelizmente o Motorista está dormindo...
 - Sape
@@ -27,3 +22,20 @@ Aonde deseja ir hoje?
 
 set mostramoeda = false
 => END
+
+~ pagar
+Motorista: Por favor, pague o custo mínimo da passagem.
+Motorista: São 12 reais.
+- Gastar
+	if State.coins_state >= 12:
+		set State.coins_state -= 12
+		set onibusPago = true
+		Motorista: Boa viagem!
+		set mostramoeda = false
+		do State.viajar_onibus(State.destino_onibus)
+		=> END!
+	else:
+		set onibusFala = 1
+		Motorista: Volte quando puder pagar.
+- Voltar
+	Motorista: Tudo bem, até a próxima.

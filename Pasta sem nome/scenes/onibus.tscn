@@ -34,3 +34,6 @@ dialogue_resource = ExtResource("3_c01n2")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Actionable" unique_id=2061713009]
 position = Vector2(1192, 491)
 shape = SubResource("RectangleShape2D_pvp46")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1982220876 groups=["spawn_onibus"]]
+position = Vector2(1229, 491)

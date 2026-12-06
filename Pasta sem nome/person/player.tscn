@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://dhuw5npy0udy7"]
 
 [ext_resource type="Script" uid="uid://3bxmeimwr5id" path="res://person/player.gd" id="1_hi1in"]
+[ext_resource type="FontFile" uid="uid://db377vhd2sd2x" path="res://sprites/fonts/pokemon_pixel_font.ttf" id="3_1mrgb"]
+[ext_resource type="Script" uid="uid://jerdukiub2jd" path="res://scenes/moedinha.gd" id="4_q8qbe"]
 [ext_resource type="AudioStream" uid="uid://bq0c0hkhxu83p" path="res://efeitosonoros/player_walking.mp3" id="9_4cgrj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4cgrj"]
@@ -35,3 +37,16 @@ bus = &"SFX"
 
 [node name="GroundDetector" type="RayCast2D" parent="." unique_id=590135791]
 target_position = Vector2(0, 16)
+
+[node name="Control" type="Control" parent="." unique_id=1975828203]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Control" unique_id=1421127768]
+layout_mode = 0
+offset_left = -70.874
+offset_top = -37.105
+offset_right = 79.581566
+offset_bottom = 47.64529
+theme_override_fonts/normal_font = ExtResource("3_1mrgb")
+script = ExtResource("4_q8qbe")
