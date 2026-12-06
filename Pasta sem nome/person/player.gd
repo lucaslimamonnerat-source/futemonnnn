@@ -27,12 +27,14 @@ var inventory = Inv.items
 @onready var actionable_finder: Area2D = $Direction/ActionableFinger
 @onready var marcado: Marker2D = $Direction
 var targetPosition: Vector2
+var pescando = false
 
 func _on_dialogue_ended(_resource: DialogueResource) -> void:
 	podeAndar = 1
 
 func _ready():
 	State.playerAtual = atualPlayer
+	add_to_group("player")
 	randomize()
 	DialogueManager.dialogue_ended.connect(_on_dialogue_ended)
 	print(">>> chegou_de_onibus = ", State.chegou_de_onibus)
@@ -118,6 +120,9 @@ func _process(delta: float) -> void:
 	if flash_light and targetPosition:
 		flash_light.look_at(targetPosition)
 
+	if pescando:
+		return # não deixa nada trocar a animação de pesca
+
 	if podeAndar == 1:
 		if moving:
 			return
@@ -188,6 +193,19 @@ func move():
 
 func move_false():
 	moving = false
+
+# Chamado pelo State.pescar() (vindo do diálogo)
+func pescar(posicao: Vector2, duracao: float) -> void:
+	pescando = true
+	podeAndar = 0
+	if playerWalkingAudioStream.playing:
+		playerWalkingAudioStream.stop()
+	global_position = posicao
+	$animaco.flip_h = false
+	$animaco.play("pesca")
+	await get_tree().create_timer(duracao).timeout
+	pescando = false
+	$animaco.play(situationAtual)
 
 func check_ground_type():
 	if not ground_detector.is_colliding():
