@@ -6,5 +6,5 @@ Sora: Pelo que eu fiquei sabendo tem haver com aquela matéria que você queria 
 Milena: Finalmente um pouco de reconhecimento nessa espelunca. Vou lá falar com ele, obrigada.
 Sora: Disponha. Boa sorte lá.
 do voltar()
-set DialogueState.objetivoAtual = "> Falar com o Chefe."
+do DialogueState.objetivo_atual = "> Falar com Chefe."
 => END
