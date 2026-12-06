@@ -20,6 +20,7 @@
 [ext_resource type="Resource" uid="uid://njrjjrwguvt2" path="res://dialogue/padaria.dialogue" id="18_cp4r3"]
 [ext_resource type="PackedScene" uid="uid://djup0xsekwiti" path="res://scenes/onibus.tscn" id="21_3t66q"]
 [ext_resource type="Texture2D" uid="uid://bdjavw1dxvmf5" path="res://sprites/novos/cacaniquel.jpg" id="23_3ygio"]
+[ext_resource type="PackedScene" uid="uid://dtcfc31hscsqj" path="res://scenes/objetivo.tscn" id="24_3ygio"]
 [ext_resource type="Resource" uid="uid://d2gxry7gksfv6" path="res://dialogue/cassino.dialogue" id="24_ftdy8"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_iht2d"]
@@ -2993,3 +2994,5 @@ dialogue_resource = ExtResource("24_ftdy8")
 position = Vector2(-379, 50)
 scale = Vector2(2.3243127, 2.3243127)
 shape = SubResource("CircleShape2D_5ee8q")
+
+[node name="HUD" parent="." unique_id=1490686676 instance=ExtResource("24_3ygio")]

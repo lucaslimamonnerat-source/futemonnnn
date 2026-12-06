@@ -13,6 +13,16 @@ var onibusFala = 0
 var aposta = 0
 var ganhou = false
 var entradaCidade = 0
+var objetivoAtual = ""
+
+signal objetivo_mudou(novo_objetivo: String)
+
+var objetivo_atual: String = "":
+	set(valor):
+		if valor == objetivo_atual:
+			return
+		objetivo_atual = valor
+		objetivo_mudou.emit(valor)
 
 func apostar(valor: int) -> void:
 	# garante que aposta pelo menos 1 e no máximo o que tem
