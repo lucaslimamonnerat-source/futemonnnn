@@ -1,0 +1,34 @@
+using DialogueState
+
+~ start
+set mostramoeda = true
+if State.coins_state <= 0:
+	Gênio do Caça-Níquel: Sem moedas, sem jogo. Volte quando tiver algum trocado.
+	=> fim
+Gênio do Caça-Níquel: Olá, quanto quer apostar hoje?
+- Tudo
+	do apostar(State.coins_state)
+	=> resultado
+- Metade
+	do apostar(State.coins_state / 2)
+	=> resultado
+- Nada, obrigada
+	Gênio do Caça-Níquel: Que pena... a sorte estava do seu lado hoje.
+	=> fim
+
+~ resultado
+Gênio do Caça-Níquel: Você apostou {{aposta}} moedas...
+Gênio do Caça-Níquel: E...
+if ganhou:
+	Gênio do Caça-Níquel: GANHOU! Mais {{aposta}} moedas pra você!
+else:
+	Gênio do Caça-Níquel: Perdeu! A casa agradece.
+Gênio do Caça-Níquel: Quer jogar de novo?
+- Sim
+	=> start
+- Não
+	=> fim
+
+~ fim
+set mostramoeda = false
+=> END

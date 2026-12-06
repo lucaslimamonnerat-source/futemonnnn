@@ -14,7 +14,7 @@ Aonde deseja ir hoje?
 			set mostramoeda = false
 			do SceneTransition.change_scene("res://scenes/vila.tscn")
 		else:
-			set OnibusFala = 1
+			set onibusFala = 1
 			Motorista: Volte quando puder pagar.
 	- Voltar
 		Motorista: Tudo bem, até a próxima.

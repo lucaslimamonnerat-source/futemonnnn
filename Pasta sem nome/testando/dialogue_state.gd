@@ -7,6 +7,20 @@ var vezes_que_conversou: int = 0
 var validade = 0
 var chefeFala = 0
 var flags: Dictionary = {}   # coringa para flags avulsas
+var mostramoeda = false
+var onibusPago = false
+var onibusFala = 0
+var aposta = 0
+var ganhou = false
+
+func apostar(valor: int) -> void:
+	# garante que aposta pelo menos 1 e no máximo o que tem
+	aposta = clamp(valor, 1, State.coins_state)
+	ganhou = randi() % 2 == 0   # 50% de chance
+	if ganhou:
+		State.coins_state += aposta
+	else:
+		State.coins_state -= aposta
 
 var _defaults: Dictionary = {}
 

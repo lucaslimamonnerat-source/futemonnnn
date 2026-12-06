@@ -33,9 +33,13 @@
 [ext_resource type="Texture2D" uid="uid://bepprq88ri2g0" path="res://sprites/Milena2.0/MilenaBackWalk.png" id="25_upp7r"]
 [ext_resource type="PackedScene" uid="uid://xexnllv60go2" path="res://scenes/actions/pick.tscn" id="26_k2hld"]
 [ext_resource type="PackedScene" uid="uid://fg4ehg7q57oa" path="res://scenes/objects/about.tscn" id="26_ncvtg"]
+[ext_resource type="FontFile" uid="uid://db377vhd2sd2x" path="res://sprites/fonts/pokemon_pixel_font.ttf" id="27_63cqi"]
 [ext_resource type="Resource" uid="uid://b6bfd77bfpivd" path="res://dialogue/item_pick.dialogue" id="27_k2hld"]
+[ext_resource type="Script" uid="uid://jerdukiub2jd" path="res://scenes/moedinha.gd" id="28_4tr4j"]
 [ext_resource type="AudioStream" uid="uid://c3roru2bdwmcy" path="res://musics/aimmeucuzinhopreto.mp3" id="28_yae6b"]
 [ext_resource type="Resource" uid="uid://dv2x6ufbleyby" path="res://dialogue/npc.dialogue" id="31_c7kb7"]
+[ext_resource type="Texture2D" uid="uid://bdjavw1dxvmf5" path="res://sprites/novos/cacaniquel.jpg" id="37_kawub"]
+[ext_resource type="Resource" uid="uid://d2gxry7gksfv6" path="res://dialogue/cassino.dialogue" id="38_upp7r"]
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_6s4fj"]
 
@@ -5142,6 +5146,9 @@ animations = [{
 "speed": 2.0
 }]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_63cqi"]
+radius = 15.356423
+
 [node name="Inicio" type="Node2D" unique_id=983243086]
 script = ExtResource("1_miq2r")
 
@@ -5202,6 +5209,19 @@ sprite_frames = SubResource("SpriteFrames_63cqi")
 animation = &"runB"
 
 [node name="Panel" parent="player" unique_id=338476807 instance=ExtResource("26_ncvtg")]
+
+[node name="Control" type="Control" parent="player" unique_id=674593918]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="player/Control" unique_id=2130421108]
+layout_mode = 0
+offset_left = -70.874
+offset_top = -37.105
+offset_right = 79.581566
+offset_bottom = 47.64529
+theme_override_fonts/normal_font = ExtResource("27_63cqi")
+script = ExtResource("28_4tr4j")
 
 [node name="Bush" parent="." unique_id=1769287671 instance=ExtResource("18_75f84")]
 position = Vector2(-364, -142)
@@ -5286,3 +5306,18 @@ parameters/looping = false
 position = Vector2(-241, 169)
 sprite_frames = SubResource("SpriteFrames_80cng")
 animation = &"porta"
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=870174172]
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D2" unique_id=1473170552]
+position = Vector2(-380.5875, 48.821247)
+scale = Vector2(0.08516302, 0.07453828)
+texture = ExtResource("37_kawub")
+
+[node name="Actionable" parent="StaticBody2D2" unique_id=1824171130 instance=ExtResource("22_pyc3p")]
+dialogue_resource = ExtResource("38_upp7r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2/Actionable" unique_id=67253190]
+position = Vector2(-379, 50)
+scale = Vector2(2.3243127, 2.3243127)
+shape = SubResource("CircleShape2D_63cqi")

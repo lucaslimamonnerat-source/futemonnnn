@@ -1,11 +1,11 @@
 using DialogueState
 
 ~ start
-if DialogueState.chefeFala == 0:
-	set DialogueState.chefeFala = 1
-	set DialogueState.validade = 1
+if chefeFala == 0:
+	set chefeFala = 1
+	set validade = 1
 	Fred: Bom dia Milena. Atrasada em um dia tão importante.
-	Milena: Perdão Chefe, o onibus atrasou.
+	Milena: Perdão Chefe, o ônibus atrasou.
 	Fred: Você mora a 2 quadras daqui. Cê vem andando.
 	Milena: .....
 	Fred: Enfim, você chegou, isso que importa.
@@ -18,6 +18,10 @@ if DialogueState.chefeFala == 0:
 	Fred: Ótimo. Parta ainda hoje e só volte quando conseguir o material que a gente precisa.
 	Milena: Pode deixar chefe. Não vai se arrepender.
 	Fred: Assim espero...
+elif onibusFala == 1 and not onibusPago:
+	Fred: Ainda aqui? Não me diga que não tem dinheiro nem pro ônibus.
+	Milena: .....
+	Fred: Inacreditável. Dá uma olhada nas caixas do escritório, sempre tem uns trocados esquecidos por lá.
 else:
 	Fred: Ainda aqui? Vá logo.
 => END

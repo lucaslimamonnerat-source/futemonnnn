@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://d2gxry7gksfv6"
+path="res://.godot/imported/cassino.dialogue-5cfe195087fce49abf809a96c745932b.tres"
+
+[deps]
+
+source_file="res://dialogue/cassino.dialogue"
+dest_files=["res://.godot/imported/cassino.dialogue-5cfe195087fce49abf809a96c745932b.tres"]
+
+[params]
+
+defaults=true
