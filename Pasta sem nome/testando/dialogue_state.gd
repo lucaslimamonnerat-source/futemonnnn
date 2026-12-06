@@ -12,6 +12,7 @@ var onibusPago = false
 var onibusFala = 0
 var aposta = 0
 var ganhou = false
+var entradaCidade = 0
 
 func apostar(valor: int) -> void:
 	# garante que aposta pelo menos 1 e no máximo o que tem

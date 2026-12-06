@@ -1,4 +1,6 @@
 ~ start
-Milena: Droga, acordei atrasada de novo.
-Milena: Preciso chegar logo na PPRT News. Se não o chefe reclama.
+if DialogueState.entradaCidade == 0:
+	set DialogueState.entradaCidade = 1
+	Milena: Droga, acordei atrasada de novo.
+	Milena: Preciso chegar logo na PPRT News. Se não o chefe reclama.
 => END
