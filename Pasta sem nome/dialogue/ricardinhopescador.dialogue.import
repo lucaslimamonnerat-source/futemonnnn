@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://csviprlhjm0by"
+path="res://.godot/imported/ricardinhopescador.dialogue-a2fd36c417355233c5ba8764737e05ae.tres"
+
+[deps]
+
+source_file="res://dialogue/ricardinhopescador.dialogue"
+dest_files=["res://.godot/imported/ricardinhopescador.dialogue-a2fd36c417355233c5ba8764737e05ae.tres"]
+
+[params]
+
+defaults=true

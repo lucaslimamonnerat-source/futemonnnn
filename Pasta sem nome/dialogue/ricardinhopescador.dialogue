@@ -1,0 +1,15 @@
+using DialogueState
+~ start
+Robertinho Pescador: Essas águas eram o lugar favorito do meu avô.
+Robertinho Pescador: Ele pescava aqui da manhã à noite. Foi ele que me ensinou tudo o que eu sei.
+Robertinho Pescador: Ele sempre dizia que a pesca nunca deve morrer junto com o pescador.
+Robertinho Pescador: Por isso eu ensino pra quem passa por aqui. Quer aprender?
+- Claro!
+	Robertinho Pescador: Então pega essa vara aqui. Paciência é metade do trabalho, o resto é sorte.
+	do State.pescar()
+	set State.coins_state += 3
+	Parabéns, você pescou um peixe! Isso te rendeu três moedas.
+- Não, sinto muito.
+	Robertinho Pescador: Tudo bem. Se mudar de ideia, eu tô sempre por aqui.
+
+=> END

@@ -3,6 +3,14 @@ extends Node
 var destino_onibus := ""
 var chegou_de_onibus := false
 
+func pescar() -> void:
+	var player = get_tree().get_first_node_in_group("player")
+	var ponto = get_tree().get_first_node_in_group("ponto_pesca")
+	if player == null or ponto == null:
+		push_warning("pescar(): player ou ponto_pesca não encontrado")
+		return
+	await player.pescar(ponto.global_position, 5.0)
+
 func esta_em(caminho: String) -> bool:
 	return get_tree().current_scene.scene_file_path == caminho
 
