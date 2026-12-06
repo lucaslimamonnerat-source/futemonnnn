@@ -22,6 +22,7 @@
 [ext_resource type="PackedScene" uid="uid://ccpte13q7bxjf" path="res://testando/puxar.tscn" id="19_fhdqw"]
 [ext_resource type="Resource" uid="uid://jmft56r0076q" path="res://dialogue/npc2.dialogue" id="20_xrvi5"]
 [ext_resource type="Resource" uid="uid://bbo167pts8lq" path="res://dialogue/dinheironacaixa.dialogue" id="21_xrvi5"]
+[ext_resource type="Resource" uid="uid://cc6m08mqc7lek" path="res://dialogue/npc2_stand.dialogue" id="23_p8soe"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jm07w"]
 texture = ExtResource("1_s8i67")
@@ -14726,6 +14727,9 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_xrvi5"]
 radius = 6.734231
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_1iice"]
+radius = 25.732115
+
 [node name="Escritorio" type="Node2D" unique_id=1397630322]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=507489172]
@@ -15022,7 +15026,13 @@ shape = SubResource("CircleShape2D_xrvi5")
 
 [node name="npc" parent="." unique_id=773783968 instance=ExtResource("18_tftrl")]
 position = Vector2(-27, -125)
-scale = Vector2(1.3235903, 1.3235903)
+scale = Vector2(1.7633963, 1.7633963)
 
 [node name="Puxar" parent="npc" unique_id=1464245305 instance=ExtResource("19_fhdqw")]
 dialogue_resource = ExtResource("20_xrvi5")
+
+[node name="Actionable" parent="npc" unique_id=2142628198 instance=ExtResource("15_ddv6l")]
+dialogue_resource = ExtResource("23_p8soe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="npc/Actionable" unique_id=412687724]
+shape = SubResource("CircleShape2D_1iice")

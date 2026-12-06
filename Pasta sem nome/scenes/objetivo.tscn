@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dtcfc31hscsqj"]
+
+[node name="HUD" type="CanvasLayer" unique_id=1490686676]
+
+[node name="Control" type="Control" parent="." unique_id=2139835439]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Panel" type="Panel" parent="Control" unique_id=1439175420]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="Control/Panel" unique_id=1419683344]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Objetivo > Descobrir o Brasil"

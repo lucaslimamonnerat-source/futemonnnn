@@ -1,3 +1,11 @@
 ~ start
-Sora: Vai logo. O Chefe vai ficar puto se você demorar.
+if DialogueState.chefeFala == 0:
+	Sora: Vai logo. O Chefe vai ficar puto se você demorar.
+else:
+	Sora: Boa sorte lá. Não esquece dos amigos quando for capa de jornal.
+	Milena: Meu sonho esquecer esse seu rosto feio.
+	Sora: Vai logo fazer sua viagem e deixa o trabalho de verdade comigo aqui.
+	Milena: Eu até ia trazer uma lembracinha.
+	Sora: Se cuida querida. Toma cuidado lá.
+	Milena: ....Falso
 => END
