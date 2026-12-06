@@ -42,6 +42,9 @@ func _ready():
 		# da cena que mexa na posição do player
 		_ir_para_ponto_onibus.call_deferred()
 
+func cimaOlhar():
+	$animaco.play("idleC")
+
 func _ir_para_ponto_onibus() -> void:
 	var marker = get_tree().get_first_node_in_group("spawn_onibus")
 	print(">>> marker do onibus encontrado: ", marker)

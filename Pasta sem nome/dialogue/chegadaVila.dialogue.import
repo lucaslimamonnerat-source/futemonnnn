@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cyxe72i7sdsrn"
+path="res://.godot/imported/chegadaVila.dialogue-1aa54394f58333434bf531adddaf70be.tres"
+
+[deps]
+
+source_file="res://dialogue/chegadaVila.dialogue"
+dest_files=["res://.godot/imported/chegadaVila.dialogue-1aa54394f58333434bf531adddaf70be.tres"]
+
+[params]
+
+defaults=true

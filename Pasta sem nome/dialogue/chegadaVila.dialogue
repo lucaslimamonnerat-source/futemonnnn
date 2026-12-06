@@ -1,0 +1,6 @@
+~ start
+Milena: Finalmente cheguei nesse fim de mundo.
+Milena: Agora preciso ir atrás de falar com os moradores. Talvez eles possam ajudar em algo.
+do DialogueState.objetivo_atual = "> Fale com os moradores da Vila."
+
+=> END
