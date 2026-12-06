@@ -4,10 +4,10 @@ set mostramoeda = true
 set onibusPago = false
 Aonde deseja ir hoje?
 - Vila
-	if State.esta_em("res://scenes/vilinha.tscn"):
+	if State.esta_em("res://scenes/vila.tscn"):
 		Motorista: Você já está na vila!
 	else:
-		set State.destino_onibus = "res://scenes/vilinha.tscn"
+		set State.destino_onibus = "res://scenes/vila.tscn"
 		=>< pagar
 - Cidadela
 	if State.esta_em("res://scenes/cidadeladomal.tscn"):
