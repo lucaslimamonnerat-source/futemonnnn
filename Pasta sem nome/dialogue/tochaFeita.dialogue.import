@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://0ramutxem8yx"
+path="res://.godot/imported/tochaFeita.dialogue-7649dfc3502b4d4a182f7fee769ad706.tres"
+
+[deps]
+
+source_file="res://dialogue/tochaFeita.dialogue"
+dest_files=["res://.godot/imported/tochaFeita.dialogue-7649dfc3502b4d4a182f7fee769ad706.tres"]
+
+[params]
+
+defaults=true

@@ -1,0 +1,7 @@
+~ start
+Milena: Acho que dá pra fazer algo com isso....
+Milena: ........
+Milena: Pronto.
+set State.tochaTenho = true
+do ItemAviso.mostrar("Tocha Fabricada. Adicionada ao Inventário.")
+=> END

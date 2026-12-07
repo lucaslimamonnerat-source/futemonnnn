@@ -27,3 +27,4 @@ var playerAtual = ""
 var batteryLant = 100
 var batteryOn = false
 var carregado = true
+var tochaTenho = false

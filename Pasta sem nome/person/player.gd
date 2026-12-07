@@ -27,6 +27,7 @@ var batata = load("res://sprites/Inventory/Axe.png")
 var cena_destino = ""
 
 @onready var flash_light: PointLight2D = $flashLight
+@onready var tocha_light = $PointLight2D
 var inventory = Inv.items
 @onready var actionable_finder: Area2D = $Direction/ActionableFinger
 @onready var marcado: Marker2D = $Direction
@@ -37,6 +38,11 @@ func _on_dialogue_ended(_resource: DialogueResource) -> void:
 	podeAndar = 1
 
 func _ready():
+	if tocha_light:
+		if State.tochaTenho == false:
+			tocha_light.visible = false
+		else: 
+			tocha_light.visible = true
 	State.playerAtual = atualPlayer
 	add_to_group("player")
 	randomize()
@@ -111,9 +117,12 @@ func interagir_com_porta():
 		print("ERRO: Nenhuma cena de destino definida para a porta!")
 
 func _process(delta: float) -> void:
-	if Game.tochaFeita == 3:
-		DialogueManager.show_dialogue_balloon_scene(BALLOON, dialogue_resource, dialogue_start, [self])
-	
+	if tocha_light:
+		if State.tochaTenho == false:
+			tocha_light.visible = false
+		else: 
+			tocha_light.visible = true
+		
 	targetPosition = get_global_mouse_position()
 
 	if Input.is_action_pressed("sair"):
