@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://ck0dyje2nu4tw"]
 
-[ext_resource type="Texture2D" uid="uid://dwrtuhrvknin5" path="res://sprites/novos/mickey.png" id="1_o7yvi"]
+[ext_resource type="Texture2D" uid="uid://db6boj2qlak4f" path="res://sprites/novos/pncs.png" id="1_o7yvi"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xbxhx"]
 atlas = ExtResource("1_o7yvi")
-region = Rect2(0, 0, 370, 520)
+region = Rect2(288, 0, 96, 192)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_86ap7"]
 animations = [{
@@ -23,6 +23,8 @@ size = Vector2(185, 274)
 [node name="Chefe" type="StaticBody2D" unique_id=1349373060]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=851959656]
+position = Vector2(20.000008, -5.9999847)
+scale = Vector2(2.7291667, 2.7291667)
 sprite_frames = SubResource("SpriteFrames_86ap7")
 animation = &"idle"
 

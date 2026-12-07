@@ -68,9 +68,12 @@ func _andar(direcao: Vector2, blocos: int) -> void:
 func _tocar_animacao(direcao: Vector2) -> void:
 	if direcao.x > 0:
 		sprite.play("walk_e")
+		sprite.flip_h = true
 	elif direcao.x < 0:
 		sprite.play("walk_w")
 	elif direcao.y < 0:
 		sprite.play("walk_n")
+		sprite.flip_h = false
+		
 	else:
 		sprite.play("walk_s")

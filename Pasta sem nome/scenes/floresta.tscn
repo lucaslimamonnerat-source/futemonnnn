@@ -23,6 +23,8 @@
 [ext_resource type="PackedScene" uid="uid://dlhj70yi3rm8f" path="res://scenes/actions/hud.tscn" id="21_2t86w"]
 [ext_resource type="PackedScene" uid="uid://doeeg47fp2a4h" path="res://scenes/baterry.tscn" id="22_7aipr"]
 [ext_resource type="Texture2D" uid="uid://b8mq8h1tt25xl" path="res://sprites/novos/Pilha.png" id="23_2t86w"]
+[ext_resource type="PackedScene" uid="uid://ccpte13q7bxjf" path="res://testando/puxar.tscn" id="24_dyyek"]
+[ext_resource type="Resource" uid="uid://m066qf1tpc77" path="res://dialogue/entradaFloresta.dialogue" id="25_b378s"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4ybkb"]
 atlas = ExtResource("7_qdemk")
@@ -1517,3 +1519,6 @@ scale = Vector2(1.0595887, 1.0595887)
 [node name="Sprite2D2" type="Sprite2D" parent="baterry7" unique_id=1785517654]
 scale = Vector2(0.065485716, 0.065485716)
 texture = ExtResource("23_2t86w")
+
+[node name="Puxar" parent="." unique_id=1464245305 instance=ExtResource("24_dyyek")]
+dialogue_resource = ExtResource("25_b378s")
