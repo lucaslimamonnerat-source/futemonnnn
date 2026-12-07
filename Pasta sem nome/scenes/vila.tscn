@@ -22481,6 +22481,15 @@ size = Vector2(601, 96)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_475nj"]
 size = Vector2(43, 538)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nsr7o"]
+size = Vector2(207, 89)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ypr8u"]
+size = Vector2(231, 37)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oxwy5"]
+size = Vector2(39, 70)
+
 [node name="Vila" type="Node2D" unique_id=620123297]
 metadata/_edit_horizontal_guides_ = [152.0]
 
@@ -22497,7 +22506,7 @@ tile_set = SubResource("TileSet_7obk3")
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=615161264]
 z_index = 1002
 scale = Vector2(0.38999996, 0.38999996)
-tile_map_data = PackedByteArray("AAAHAFUAAQAAAAAAAAAHAE8AAQAAAAAAAAARAE4AAQAAAAAAAAAbAE4AAQAAAAAAAAAkAE4AAQAAAAAAAAAkAFQAAQAAAAAAAAAzAEkAAQAAAAAAAAAzAFIAAQAAAAAAAAA+AFIAAQAAAAAAAAA+AEkAAQAAAAAAAABJAEkAAQAAAAAAAABJAFIAAQAAAAAAAABUAEkAAQAAAAAAAABfAEkAAQAAAAAAAABfAFIAAQAAAAAAAABqAFIAAQAAAAAAAABqAEkAAQAAAAAAAAB1AFIAAQAAAAAAAAB1AEkAAQAAAAAAAACAAEkAAQAAAAAAAACAAFIAAQAAAAAAAACLAEkAAQAAAAAAAACLAFIAAQAAAAAAAAACAEMAAQAAAAAAAAACADYAAQAAAAAAAAACACkAAQAAAAAAAAACABwAAQAAAAAAAAACAA8AAQAAAAAAAAACAAIAAQAAAAAAAAAKAP7/AQAAAAAAAAASAP7/AQAAAAAAAAAaAP7/AQAAAAAAAAAiAP7/AQAAAAAAAAAqAP7/AQAAAAAAAAAzAP7/AQAAAAAAAAA8AP7/AQAAAAAAAABEAP7/AQAAAAAAAABMAP7/AQAAAAAAAABNAP7/AQAAAAAAAABVAP7/AQAAAAAAAABdAP7/AQAAAAAAAABlAP7/AQAAAAAAAABtAP7/AQAAAAAAAAB1AP7/AQAAAAAAAAB9AP7/AQAAAAAAAACFAP7/AQAAAAAAAACNAP7/AQAAAAAAAACQACQAAQAAAAAAAACQABcAAQAAAAAAAACQAAoAAQAAAAAAAACQADEAAQAAAAAAAACQAD4AAQAAAAAAAABUAFIAAQAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAAHAFUAAQAAAAAAAAAHAE8AAQAAAAAAAAARAE4AAQAAAAAAAAAbAE4AAQAAAAAAAAAkAE4AAQAAAAAAAAAkAFQAAQAAAAAAAAAzAEkAAQAAAAAAAAAzAFIAAQAAAAAAAAA+AFIAAQAAAAAAAAA+AEkAAQAAAAAAAABJAEkAAQAAAAAAAABJAFIAAQAAAAAAAABUAEkAAQAAAAAAAABfAEkAAQAAAAAAAABfAFIAAQAAAAAAAABqAFIAAQAAAAAAAABqAEkAAQAAAAAAAAB1AFIAAQAAAAAAAAB1AEkAAQAAAAAAAACAAEkAAQAAAAAAAACAAFIAAQAAAAAAAACLAEkAAQAAAAAAAACLAFIAAQAAAAAAAAACAEMAAQAAAAAAAAACADYAAQAAAAAAAAACACkAAQAAAAAAAAACABwAAQAAAAAAAAACAA8AAQAAAAAAAAACAAIAAQAAAAAAAAAKAP7/AQAAAAAAAAASAP7/AQAAAAAAAAAaAP7/AQAAAAAAAAAiAP7/AQAAAAAAAAAqAP7/AQAAAAAAAAAzAP7/AQAAAAAAAAA8AP7/AQAAAAAAAABEAP7/AQAAAAAAAABMAP7/AQAAAAAAAABNAP7/AQAAAAAAAABVAP7/AQAAAAAAAABdAP7/AQAAAAAAAABlAP7/AQAAAAAAAABtAP7/AQAAAAAAAAB1AP7/AQAAAAAAAAB9AP7/AQAAAAAAAACFAP7/AQAAAAAAAACNAP7/AQAAAAAAAACQACQAAQAAAAAAAACQABcAAQAAAAAAAACQAAoAAQAAAAAAAACQADEAAQAAAAAAAACQAD4AAQAAAAAAAABUAFIAAQAAAAAAAAAHAGoAAQAAAAAAAAAPAGoAAQAAAAAAAAAXAGoAAQAAAAAAAAAfAGoAAQAAAAAAAAAnAGoAAQAAAAAAAAAvAGoAAQAAAAAAAAA3AGoAAQAAAAAAAAA/AGoAAQAAAAAAAABHAGoAAQAAAAAAAACMAGoAAQAAAAAAAACEAGoAAQAAAAAAAAB8AGoAAQAAAAAAAAB0AGoAAQAAAAAAAAAHAIAAAQAAAAAAAAAPAIAAAQAAAAAAAAAXAIAAAQAAAAAAAAArAHEAAQAAAAAAAAAzAHEAAQAAAAAAAAA7AHEAAQAAAAAAAABDAHEAAQAAAAAAAACIAHEAAQAAAAAAAACAAHEAAQAAAAAAAAB4AHEAAQAAAAAAAABeAIAAAQAAAAAAAABmAIAAAQAAAAAAAABWAIAAAQAAAAAAAAA=")
 tile_set = SubResource("TileSet_86ap7")
 
 [node name="player" parent="." unique_id=1550785553 instance=ExtResource("6_rcddy")]
@@ -22747,11 +22756,19 @@ tile_set = SubResource("TileSet_86ap7")
 [node name="StaticBody2D4" type="StaticBody2D" parent="." unique_id=1697124717]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D4" unique_id=1625251153]
-position = Vector2(133.5, 512.5)
+position = Vector2(133.5, 521.5)
 shape = SubResource("RectangleShape2D_86ap7")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D4" unique_id=316467769]
 position = Vector2(602.5, 517)
+shape = SubResource("RectangleShape2D_8imwq")
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="StaticBody2D4" unique_id=1223490812]
+position = Vector2(602.5, 517)
+shape = SubResource("RectangleShape2D_8imwq")
+
+[node name="CollisionShape2D16" type="CollisionShape2D" parent="StaticBody2D4" unique_id=1843907040]
+position = Vector2(388, 900)
 shape = SubResource("RectangleShape2D_8imwq")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D4" unique_id=1555778117]
@@ -22766,8 +22783,48 @@ shape = SubResource("RectangleShape2D_8imwq")
 position = Vector2(11.5, 259)
 shape = SubResource("RectangleShape2D_475nj")
 
-[node name="CollisionShape2D6" type="CollisionShape2D" parent="StaticBody2D4" unique_id=176847637]
-position = Vector2(791, 240)
+[node name="CollisionShape2D13" type="CollisionShape2D" parent="StaticBody2D4" unique_id=835839445]
+position = Vector2(6, 591)
 shape = SubResource("RectangleShape2D_475nj")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="StaticBody2D4" unique_id=176847637]
+position = Vector2(904, 252)
+shape = SubResource("RectangleShape2D_475nj")
+
+[node name="CollisionShape2D14" type="CollisionShape2D" parent="StaticBody2D4" unique_id=1074675305]
+position = Vector2(922, 602)
+shape = SubResource("RectangleShape2D_475nj")
+
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="StaticBody2D4" unique_id=2084623619]
+position = Vector2(357.5, 713.5)
+shape = SubResource("RectangleShape2D_nsr7o")
+
+[node name="CollisionShape2D10" type="CollisionShape2D" parent="StaticBody2D4" unique_id=915088037]
+position = Vector2(58, 867)
+shape = SubResource("RectangleShape2D_nsr7o")
+
+[node name="CollisionShape2D9" type="CollisionShape2D" parent="StaticBody2D4" unique_id=1150200792]
+position = Vector2(811, 717)
+shape = SubResource("RectangleShape2D_nsr7o")
+
+[node name="CollisionShape2D12" type="CollisionShape2D" parent="StaticBody2D4" unique_id=1816976609]
+position = Vector2(586, 877)
+shape = SubResource("RectangleShape2D_nsr7o")
+
+[node name="CollisionShape2D15" type="CollisionShape2D" parent="StaticBody2D4" unique_id=1648363901]
+position = Vector2(795, 897)
+shape = SubResource("RectangleShape2D_nsr7o")
+
+[node name="CollisionShape2D11" type="CollisionShape2D" parent="StaticBody2D4" unique_id=2098505561]
+position = Vector2(135.5, 693.5)
+shape = SubResource("RectangleShape2D_ypr8u")
+
+[node name="CollisionShape2D17" type="CollisionShape2D" parent="StaticBody2D4" unique_id=1286157235]
+position = Vector2(46.5, 551)
+shape = SubResource("RectangleShape2D_oxwy5")
+
+[node name="CollisionShape2D18" type="CollisionShape2D" parent="StaticBody2D4" unique_id=1927043634]
+position = Vector2(227.5, 547)
+shape = SubResource("RectangleShape2D_oxwy5")
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

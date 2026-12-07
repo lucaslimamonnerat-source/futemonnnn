@@ -1,0 +1,264 @@
+[gd_scene format=3 uid="uid://c4sgfrm6mrb3r"]
+
+[ext_resource type="Texture2D" uid="uid://ihiylbyw3sa1" path="res://sprites/novos/Cemiterio.png" id="1_bp0k5"]
+[ext_resource type="PackedScene" uid="uid://dhuw5npy0udy7" path="res://person/player.tscn" id="2_4iq2a"]
+[ext_resource type="Resource" uid="uid://cpnql54xxfart" path="res://dialogue/fabricado.dialogue" id="3_ivteb"]
+[ext_resource type="PackedScene" uid="uid://xebp7gqm6ufl" path="res://scenes/actions/menu.tscn" id="4_p2jkc"]
+[ext_resource type="PackedScene" uid="uid://cowkk0ukxb8fl" path="res://scenes/actions/Inventory.tscn" id="5_if2y0"]
+[ext_resource type="Texture2D" uid="uid://dw37t765fxc7v" path="res://sprites/Milena2.0/MilenaIdleAnimation.png" id="6_2ed53"]
+[ext_resource type="Texture2D" uid="uid://r6ywcq23656a" path="res://sprites/Milena2.0/MilenaIdleBack.png" id="7_p3oo6"]
+[ext_resource type="Texture2D" uid="uid://byuon4yw3gqd8" path="res://sprites/Milena2.0/MilenaIdleRight.png" id="8_nir83"]
+[ext_resource type="Texture2D" uid="uid://bygghco762v6" path="res://sprites/Milena2.0/MilenaPescano1.png" id="9_ao5xu"]
+[ext_resource type="Texture2D" uid="uid://c3gmpvcgg7r8" path="res://sprites/Milena2.0/MilenaPescano2.png" id="10_dpr8g"]
+[ext_resource type="Texture2D" uid="uid://q7hhnxok5ugc" path="res://sprites/Milena2.0/MilenaRightWalk.png" id="11_ncmad"]
+[ext_resource type="Texture2D" uid="uid://lfqeacsgcmrn" path="res://sprites/Milena2.0/MilenaFrontWalk.png" id="12_bddj5"]
+[ext_resource type="Texture2D" uid="uid://bepprq88ri2g0" path="res://sprites/Milena2.0/MilenaBackWalk.png" id="13_y1giv"]
+[ext_resource type="PackedScene" uid="uid://fg4ehg7q57oa" path="res://scenes/objects/about.tscn" id="14_ge3ay"]
+[ext_resource type="Texture2D" uid="uid://cjc1qbqj4jeya" path="res://sprites/Cenario/light_point.webp" id="15_5xoa2"]
+[ext_resource type="Texture2D" uid="uid://d4folgpg7d1mg" path="res://sprites/Cenario/torch_light.png" id="16_w26ea"]
+[ext_resource type="Script" uid="uid://ctpj4wm5ptp0j" path="res://scripts/flash_light.gd" id="17_2s5dw"]
+[ext_resource type="PackedScene" uid="uid://dl6m5whyo5cli" path="res://scenes/actions/actionable.tscn" id="18_1awwj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4ybkb"]
+atlas = ExtResource("6_2ed53")
+region = Rect2(0, 0, 96, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0bva8"]
+atlas = ExtResource("6_2ed53")
+region = Rect2(96, 0, 96, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5rlig"]
+atlas = ExtResource("7_p3oo6")
+region = Rect2(0, 0, 96, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hgk7f"]
+atlas = ExtResource("7_p3oo6")
+region = Rect2(96, 0, 96, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v8pv3"]
+atlas = ExtResource("8_nir83")
+region = Rect2(0, 0, 96, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nfx2t"]
+atlas = ExtResource("8_nir83")
+region = Rect2(96, 0, 96, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_crhms"]
+atlas = ExtResource("9_ao5xu")
+region = Rect2(0, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ce0de"]
+atlas = ExtResource("10_dpr8g")
+region = Rect2(0, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7y3d5"]
+atlas = ExtResource("11_ncmad")
+region = Rect2(96, 0, 96, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j7tod"]
+atlas = ExtResource("11_ncmad")
+region = Rect2(192, 0, 96, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vkhwb"]
+atlas = ExtResource("11_ncmad")
+region = Rect2(288, 0, 96, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j4m3t"]
+atlas = ExtResource("11_ncmad")
+region = Rect2(0, 0, 96, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x30tw"]
+atlas = ExtResource("12_bddj5")
+region = Rect2(96, 0, 96, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_13a6j"]
+atlas = ExtResource("12_bddj5")
+region = Rect2(192, 0, 96, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5wvps"]
+atlas = ExtResource("12_bddj5")
+region = Rect2(288, 0, 96, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nbgk5"]
+atlas = ExtResource("12_bddj5")
+region = Rect2(0, 0, 96, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4qtm1"]
+atlas = ExtResource("13_y1giv")
+region = Rect2(96, 0, 96, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4ojsf"]
+atlas = ExtResource("13_y1giv")
+region = Rect2(0, 0, 96, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4ow7h"]
+atlas = ExtResource("13_y1giv")
+region = Rect2(288, 0, 96, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vxh1x"]
+atlas = ExtResource("13_y1giv")
+region = Rect2(192, 0, 96, 192)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_igbnx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4ybkb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0bva8")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5rlig")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hgk7f")
+}],
+"loop": 1,
+"name": &"idleC",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v8pv3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nfx2t")
+}],
+"loop": 1,
+"name": &"idleL",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_crhms")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ce0de")
+}],
+"loop": 1,
+"name": &"pesca",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7y3d5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j7tod")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vkhwb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j4m3t")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x30tw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_13a6j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5wvps")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nbgk5")
+}],
+"loop": 1,
+"name": &"runB",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4qtm1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4ojsf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4ow7h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vxh1x")
+}],
+"loop": 1,
+"name": &"runC",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_86ap7"]
+size = Vector2(37, 51)
+
+[node name="Cemiterio" type="Node2D" unique_id=1893949681]
+
+[node name="Cemiterio" type="Sprite2D" parent="." unique_id=20573641]
+position = Vector2(160, 162)
+texture = ExtResource("1_bp0k5")
+
+[node name="player" parent="." unique_id=1550785553 instance=ExtResource("2_4iq2a")]
+position = Vector2(17.000092, 226.99997)
+scale = Vector2(1.632, 1.632)
+atualPlayer = "Milena"
+dialogue_resource = ExtResource("3_ivteb")
+VELOCIDADE = 100
+
+[node name="Camera2D2" type="Camera2D" parent="player" unique_id=1968964666]
+position = Vector2(0.6525879, 2.0007782)
+rotation = -0.5014508
+scale = Vector2(0.6666667, 0.6666667)
+skew = 1.5690356
+zoom = Vector2(4, 4)
+limit_left = 0
+limit_top = 6
+limit_right = 589
+limit_bottom = 591
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+
+[node name="Menu" parent="player" unique_id=342042241 instance=ExtResource("4_p2jkc")]
+visible = false
+
+[node name="CanvasLayer" parent="player" unique_id=1132434581 instance=ExtResource("5_if2y0")]
+visible = false
+
+[node name="animaco" type="AnimatedSprite2D" parent="player" unique_id=557765707]
+texture_filter = 1
+position = Vector2(0, -2)
+scale = Vector2(0.11458333, 0.11458333)
+sprite_frames = SubResource("SpriteFrames_igbnx")
+animation = &"idle"
+
+[node name="Panel" parent="player" unique_id=1711709439 instance=ExtResource("14_ge3ay")]
+visible = false
+
+[node name="PointLight2D" type="PointLight2D" parent="player" unique_id=47942647]
+position = Vector2(0.8603582, 3.4414527)
+scale = Vector2(0.65021056, 0.65021056)
+texture = ExtResource("15_5xoa2")
+texture_scale = 0.21
+
+[node name="flashLight" type="PointLight2D" parent="player" unique_id=126058749]
+position = Vector2(1.0152255, 2.030458)
+scale = Vector2(0.23219953, 0.2604506)
+energy = 1.75
+texture = ExtResource("16_w26ea")
+offset = Vector2(305.325, -4.245)
+script = ExtResource("17_2s5dw")
+
+[node name="Actionable" parent="." unique_id=886247892 instance=ExtResource("18_1awwj")]
+position = Vector2(184, 100)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Actionable" unique_id=1796303038]
+position = Vector2(1.5, 0.5)
+shape = SubResource("RectangleShape2D_86ap7")
