@@ -18,7 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://d4folgpg7d1mg" path="res://sprites/Cenario/torch_light.png" id="16_w26ea"]
 [ext_resource type="Script" uid="uid://ctpj4wm5ptp0j" path="res://scripts/flash_light.gd" id="17_2s5dw"]
 [ext_resource type="PackedScene" uid="uid://dl6m5whyo5cli" path="res://scenes/actions/actionable.tscn" id="18_1awwj"]
-[ext_resource type="Texture2D" uid="uid://betyb4eqxhd0t" path="res://sprites/Cenario/Arvorezona.png" id="19_4iq2a"]
+[ext_resource type="Texture2D" uid="uid://dgkknoj0xbkwi" path="res://sprites/novos/ArvorezonaEscuro.png" id="19_4iq2a"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4ybkb"]
 atlas = ExtResource("6_2ed53")
