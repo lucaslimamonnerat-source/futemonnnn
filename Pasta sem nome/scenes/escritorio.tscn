@@ -29598,8 +29598,8 @@ shape = SubResource("CircleShape2D_xrvi5")
 
 [node name="npc" parent="." unique_id=773783968 instance=ExtResource("18_tftrl")]
 z_index = 1002
-position = Vector2(-27, -125)
-scale = Vector2(1.6881863, 1.6881863)
+position = Vector2(-27, -127)
+scale = Vector2(1.9875311, 1.9875311)
 
 [node name="Puxar" parent="npc" unique_id=1464245305 instance=ExtResource("19_fhdqw")]
 dialogue_resource = ExtResource("20_xrvi5")
