@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cpnql54xxfart"
+path="res://.godot/imported/fabricado.dialogue-21e9a41f0349e12029d204f707e1ae33.tres"
+
+[deps]
+
+source_file="res://dialogue/fabricado.dialogue"
+dest_files=["res://.godot/imported/fabricado.dialogue-21e9a41f0349e12029d204f707e1ae33.tres"]
+
+[params]
+
+defaults=true

@@ -1,0 +1,6 @@
+~ start
+Milena: Acho que eu consigo fazer algo se eu juntar essas coisas.....
+Milena: Mais um pouco....
+Milena: Perfeito.
+do ItemAviso.mostrar("Tocha fabricada")
+=> END

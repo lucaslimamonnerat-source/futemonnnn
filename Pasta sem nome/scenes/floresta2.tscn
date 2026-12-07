@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://i00105cerrq4" path="res://sprites/novos/Floresta2.png" id="1_7lj1r"]
 [ext_resource type="PackedScene" uid="uid://dhuw5npy0udy7" path="res://person/player.tscn" id="2_xpgg6"]
+[ext_resource type="Resource" uid="uid://cpnql54xxfart" path="res://dialogue/fabricado.dialogue" id="3_ghi7b"]
 [ext_resource type="PackedScene" uid="uid://xebp7gqm6ufl" path="res://scenes/actions/menu.tscn" id="3_qhupv"]
 [ext_resource type="PackedScene" uid="uid://cowkk0ukxb8fl" path="res://scenes/actions/Inventory.tscn" id="4_88lvw"]
 [ext_resource type="Texture2D" uid="uid://dw37t765fxc7v" path="res://sprites/Milena2.0/MilenaIdleAnimation.png" id="5_mktsf"]
@@ -13,9 +14,12 @@
 [ext_resource type="Texture2D" uid="uid://lfqeacsgcmrn" path="res://sprites/Milena2.0/MilenaFrontWalk.png" id="11_6oomw"]
 [ext_resource type="Texture2D" uid="uid://bepprq88ri2g0" path="res://sprites/Milena2.0/MilenaBackWalk.png" id="12_fa886"]
 [ext_resource type="PackedScene" uid="uid://fg4ehg7q57oa" path="res://scenes/objects/about.tscn" id="13_akfec"]
-[ext_resource type="Script" path="res://scripts/setadesaídaseca.gd" id="14_xpgg6"]
+[ext_resource type="Script" uid="uid://duc101t5igv0d" path="res://scripts/setadesaídaseca.gd" id="14_xpgg6"]
 [ext_resource type="Texture2D" uid="uid://bwylwpso2em33" path="res://sprites/Cenario/SetaAnimação.png" id="15_0p0ru"]
 [ext_resource type="Texture2D" uid="uid://dgkknoj0xbkwi" path="res://sprites/novos/ArvorezonaEscuro.png" id="16_qhupv"]
+[ext_resource type="PackedScene" uid="uid://bd07c77ktjv2j" path="res://scenes/craft.tscn" id="17_qkfvj"]
+[ext_resource type="Texture2D" uid="uid://i5nmhuuu2ixh" path="res://sprites/novos/Chimarrão&Trecos.png" id="18_ghi7b"]
+[ext_resource type="PackedScene" uid="uid://xexnllv60go2" path="res://scenes/actions/pick.tscn" id="19_3rntx"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4ybkb"]
 atlas = ExtResource("5_mktsf")
@@ -446,6 +450,15 @@ size = Vector2(32, 294.5)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ttip5"]
 size = Vector2(31, 397)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1hb6w"]
+size = Vector2(46.92151, 46.921783)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3rntx"]
+size = Vector2(46.921753, 46.92166)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ghi7b"]
+size = Vector2(30.10913, 53.624893)
+
 [node name="Node2D" type="Node2D" unique_id=1363900400]
 y_sort_enabled = true
 
@@ -456,8 +469,9 @@ texture = ExtResource("1_7lj1r")
 
 [node name="player" parent="." unique_id=1550785553 instance=ExtResource("2_xpgg6")]
 position = Vector2(469, 14.999999)
-scale = Vector2(2.1, 2.1)
+scale = Vector2(1.632, 1.632)
 atualPlayer = "Milena"
+dialogue_resource = ExtResource("3_ghi7b")
 VELOCIDADE = 100
 
 [node name="Camera2D2" type="Camera2D" parent="player" unique_id=710695979]
@@ -723,3 +737,51 @@ shape = SubResource("RectangleShape2D_ttip5")
 position = Vector2(290, 557)
 rotation = 1.5707964
 shape = SubResource("RectangleShape2D_ttip5")
+
+[node name="craft" parent="." unique_id=257058978 instance=ExtResource("17_qkfvj")]
+position = Vector2(464, 102)
+scale = Vector2(0.14918455, 0.14918455)
+
+[node name="Sprite2D" type="Sprite2D" parent="craft" unique_id=708901016]
+texture = ExtResource("18_ghi7b")
+hframes = 11
+frame = 1
+
+[node name="pick" parent="craft" unique_id=1123286511 instance=ExtResource("19_3rntx")]
+item_name = "pau"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="craft/pick" unique_id=253126065]
+position = Vector2(-3.3515625, 3.3515625)
+shape = SubResource("RectangleShape2D_1hb6w")
+
+[node name="craft2" parent="." unique_id=52201120 instance=ExtResource("17_qkfvj")]
+position = Vector2(473.00003, 149)
+scale = Vector2(0.14918455, 0.14918455)
+
+[node name="Sprite2D" type="Sprite2D" parent="craft2" unique_id=253009558]
+texture = ExtResource("18_ghi7b")
+hframes = 11
+frame = 1
+
+[node name="pick" parent="craft2" unique_id=111323915 instance=ExtResource("19_3rntx")]
+item_name = "pau"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="craft2/pick" unique_id=795604614]
+position = Vector2(-3.3518066, 3.3515625)
+shape = SubResource("RectangleShape2D_3rntx")
+
+[node name="craft3" parent="." unique_id=578675619 instance=ExtResource("17_qkfvj")]
+position = Vector2(419.00003, 133)
+scale = Vector2(0.14918455, 0.14918455)
+
+[node name="Sprite2D" type="Sprite2D" parent="craft3" unique_id=668370180]
+texture = ExtResource("18_ghi7b")
+hframes = 11
+frame = 1
+
+[node name="pick" parent="craft3" unique_id=2019518401 instance=ExtResource("19_3rntx")]
+item_name = "pau"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="craft3/pick" unique_id=143916477]
+position = Vector2(-0.00029802322, -1.8119812e-05)
+shape = SubResource("RectangleShape2D_ghi7b")

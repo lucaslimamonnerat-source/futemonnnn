@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/item_aviso.gd" id="1_s"]
+[ext_resource type="FontFile" path="res://sprites/fonts/pokemon_pixel_font.ttf" id="2_f"]
+
+[node name="ItemAviso" type="CanvasLayer"]
+script = ExtResource("1_s")
+
+[node name="Label" type="Label" parent="."]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -150.0
+offset_bottom = -100.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_f")
+theme_override_font_sizes/font_size = 40
+text = "Item coletado"
+horizontal_alignment = 1
+vertical_alignment = 1

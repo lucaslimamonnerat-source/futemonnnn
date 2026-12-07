@@ -4,7 +4,11 @@ extends CharacterBody2D
 @onready var playerWalkingAudioStream = $playerandando
 @onready var playerBatendoAudioStream = $playerbatendo
 @export var atualPlayer = ""
+const BALLOON = preload("res://dialogue/balloon/pokemon_balloon.tscn")
 
+
+@export var dialogue_resource: DialogueResource
+@export var dialogue_start: String = "start"
 
 # Áudios dos terrenos
 var grass_audio = preload("res://efeitosonoros/player_walking.mp3")
@@ -107,6 +111,9 @@ func interagir_com_porta():
 		print("ERRO: Nenhuma cena de destino definida para a porta!")
 
 func _process(delta: float) -> void:
+	if Game.tochaFeita == 3:
+		DialogueManager.show_dialogue_balloon_scene(BALLOON, dialogue_resource, dialogue_start, [self])
+	
 	targetPosition = get_global_mouse_position()
 
 	if Input.is_action_pressed("sair"):
@@ -262,3 +269,7 @@ func voltar() -> void:
 			playerWalkingAudioStream.stop()
 
 	$animaco.play(situationAtual)
+
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	pass # Replace with function body.

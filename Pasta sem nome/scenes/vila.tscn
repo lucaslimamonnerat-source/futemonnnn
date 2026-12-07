@@ -27,6 +27,8 @@
 [ext_resource type="Texture2D" uid="uid://bmj0siso24i68" path="res://sprites/Cenario/gramaEscura.png" id="25_bh6nw"]
 [ext_resource type="Texture2D" uid="uid://cm0kbg2lug5pm" path="res://sprites/Puny-Characters/Human-Worker-Cyan(pesca).png" id="26_b7swl"]
 [ext_resource type="Resource" uid="uid://csviprlhjm0by" path="res://dialogue/ricardinhopescador.dialogue" id="27_myncn"]
+[ext_resource type="Script" uid="uid://fvolbgpr7hga" path="res://scenes/static_body_2d_4.gd" id="28_b7swl"]
+[ext_resource type="Resource" uid="uid://0unsjc2ib2sg" path="res://dialogue/entrar1.dialogue" id="29_myncn"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pmfei"]
 texture = ExtResource("11_pmfei")
@@ -19783,6 +19785,51 @@ size = Vector2(124.5, 65.25)
 [sub_resource type="CircleShape2D" id="CircleShape2D_1iice"]
 radius = 26.066345
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_b7swl"]
+atlas = ExtResource("20_gqmhq")
+region = Rect2(96, 0, 96, 192)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1iice"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b7swl")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_myncn"]
+atlas = ExtResource("20_gqmhq")
+region = Rect2(0, 0, 96, 192)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_frvqy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_myncn")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n6a0q"]
+atlas = ExtResource("20_gqmhq")
+region = Rect2(192, 0, 96, 192)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7obk3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n6a0q")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_frvqy"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5pajn"]
@@ -19935,6 +19982,8 @@ radius = 25.732115
 [sub_resource type="CircleShape2D" id="CircleShape2D_m8il4"]
 radius = 6.0827627
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7obk3"]
+
 [node name="Vila" type="Node2D" unique_id=620123297]
 
 [node name="onibus" parent="." unique_id=368180788 instance=ExtResource("1_q2d3l")]
@@ -20022,12 +20071,11 @@ dialogue_resource = ExtResource("19_6ahex")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="npc2/Actionable" unique_id=97237797]
 shape = SubResource("CircleShape2D_1iice")
 
-[node name="Sprite2D" type="Sprite2D" parent="npc2" unique_id=325522436]
-position = Vector2(-0.5924225, -7.7014236)
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="npc2" unique_id=1235676092]
+position = Vector2(-0.58418554, -7.0102262)
 scale = Vector2(0.135, 0.135)
-texture = ExtResource("20_gqmhq")
-hframes = 4
-frame = 1
+sprite_frames = SubResource("SpriteFrames_1iice")
+animation = &"idle"
 
 [node name="npc3" parent="." unique_id=1359670827 instance=ExtResource("17_xu8eu")]
 position = Vector2(164, 372)
@@ -20039,11 +20087,11 @@ dialogue_resource = ExtResource("20_7w3pu")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="npc3/Actionable" unique_id=766395533]
 shape = SubResource("CircleShape2D_1iice")
 
-[node name="Sprite2D" type="Sprite2D" parent="npc3" unique_id=76756391]
-position = Vector2(0, -6.5165863)
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="npc3" unique_id=1184735418]
+position = Vector2(0, -6.426041)
 scale = Vector2(0.135, 0.135)
-texture = ExtResource("20_gqmhq")
-hframes = 4
+sprite_frames = SubResource("SpriteFrames_frvqy")
+animation = &"idle"
 
 [node name="npc5" parent="." unique_id=93190973 instance=ExtResource("17_xu8eu")]
 position = Vector2(688, 365)
@@ -20055,12 +20103,11 @@ dialogue_resource = ExtResource("21_gqmhq")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="npc5/Actionable" unique_id=1805595787]
 shape = SubResource("CircleShape2D_1iice")
 
-[node name="Sprite2D" type="Sprite2D" parent="npc5" unique_id=1231185525]
-position = Vector2(-1.1848373, -6.5165863)
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="npc5" unique_id=1048248253]
+position = Vector2(-1.1683711, -5.8418555)
 scale = Vector2(0.135, 0.135)
-texture = ExtResource("20_gqmhq")
-hframes = 4
-frame = 2
+sprite_frames = SubResource("SpriteFrames_7obk3")
+animation = &"idle"
 
 [node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=361880335]
 script = ExtResource("19_4lixn")
@@ -20179,3 +20226,13 @@ position = Vector2(82, 744)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="roberto" unique_id=2032362268]
 position = Vector2(81, 728)
 shape = SubResource("CircleShape2D_m8il4")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=48169917]
+position = Vector2(269, 156)
+script = ExtResource("28_b7swl")
+dialogue_resource = ExtResource("29_myncn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1727556176]
+shape = SubResource("RectangleShape2D_7obk3")
+
+[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

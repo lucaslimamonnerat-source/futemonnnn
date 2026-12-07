@@ -1,0 +1,4 @@
+~ start
+Milena: Que lugar medonho. Preciso ser rápida.
+do DialogueState.objetivo_atual = "> Explore em busca de provas."
+=> END

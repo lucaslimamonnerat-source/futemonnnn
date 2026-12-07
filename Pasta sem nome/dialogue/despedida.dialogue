@@ -1,0 +1,10 @@
+~ start
+Senhora 3: A floresta é ao sudoeste daqui.
+Milena: Obrigada senhora.
+Senhora 3: Detalhe, na floresta pode ter itens de exploradores anteriores. Talvez possam ser útil a ti.
+Milena: Ficarei atenta, mais uma vez agradeço pela ajuda.
+Senhora 3: Me agradece voltando viva pirralha. Se estiver em uma situação ruim, pode sair correndo sem medo.
+Milena: Não vai ser preciso.
+Senhora 3: .....
+do DialogueState.objetivo_atual = "> Vá para a floresta."
+=> END

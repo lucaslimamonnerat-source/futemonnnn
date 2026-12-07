@@ -9,6 +9,9 @@ func action() -> void:
 	
 	if item_name == "Machado":
 		State.axe_state = 1
+	elif item_name == "pau" or item_name == "isqueiro" or item_name == "toalha":
+		ItemAviso.mostrar(item_name + " Adquirido")
+		Game.tochaFeita += 1
 	elif item_name == "Bateria":
 		if State.batteryLant >= 99:
 			print("ababa")

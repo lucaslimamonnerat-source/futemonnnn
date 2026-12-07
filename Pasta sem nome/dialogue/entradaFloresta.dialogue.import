@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://m066qf1tpc77"
+path="res://.godot/imported/entradaFloresta.dialogue-70e2eb1ab3e6a1a7b73ece3827e3dcde.tres"
+
+[deps]
+
+source_file="res://dialogue/entradaFloresta.dialogue"
+dest_files=["res://.godot/imported/entradaFloresta.dialogue-70e2eb1ab3e6a1a7b73ece3827e3dcde.tres"]
+
+[params]
+
+defaults=true

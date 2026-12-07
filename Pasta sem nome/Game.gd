@@ -4,6 +4,7 @@ var vindo_da_casa = false
 var is_loading_save = false
 var saved_player_position = Vector2.ZERO
 var porta_retorno: String = ""
+var tochaFeita = 0
 
 # NOVO
 var ponto_retorno: Vector2 = Vector2.ZERO   # posição pra onde o player volta ao SAIR

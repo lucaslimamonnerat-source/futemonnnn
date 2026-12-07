@@ -1,0 +1,6 @@
+~ start
+Passar para a noite?
+- SIM
+	do SceneTransition.change_scene("res://scenes/vila_escura.tscn")
+- NÃO 
+=> END

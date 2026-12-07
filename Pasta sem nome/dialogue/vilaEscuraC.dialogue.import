@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cmi8dl8cdegev"
+path="res://.godot/imported/vilaEscuraC.dialogue-d20bdfb3b997e3efa26c4603f1ef7b63.tres"
+
+[deps]
+
+source_file="res://dialogue/vilaEscuraC.dialogue"
+dest_files=["res://.godot/imported/vilaEscuraC.dialogue-d20bdfb3b997e3efa26c4603f1ef7b63.tres"]
+
+[params]
+
+defaults=true

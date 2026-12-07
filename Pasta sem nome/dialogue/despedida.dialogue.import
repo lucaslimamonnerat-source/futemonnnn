@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bkd6um1kehpi3"
+path="res://.godot/imported/despedida.dialogue-7f077c304f8e7c3097b9259e2d1b9789.tres"
+
+[deps]
+
+source_file="res://dialogue/despedida.dialogue"
+dest_files=["res://.godot/imported/despedida.dialogue-7f077c304f8e7c3097b9259e2d1b9789.tres"]
+
+[params]
+
+defaults=true

@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://doeeg47fp2a4h"]
+
+[ext_resource type="PackedScene" uid="uid://xexnllv60go2" path="res://scenes/actions/pick.tscn" id="1_tlxpc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_86ap7"]
+size = Vector2(4.0609136, 6.0913706)
+
+[node name="baterry" type="StaticBody2D" unique_id=1694945658]
+
+[node name="pick" parent="." unique_id=1123286511 instance=ExtResource("1_tlxpc")]
+item_name = "Bateria"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="pick" unique_id=1657233843]
+position = Vector2(6.051233e-08, 0)
+shape = SubResource("RectangleShape2D_86ap7")

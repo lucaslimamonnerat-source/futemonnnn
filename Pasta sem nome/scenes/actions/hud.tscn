@@ -101,8 +101,10 @@ script = ExtResource("1_ahhtf")
 [node name="Control" type="Control" parent="." unique_id=513575056]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 18.0
+offset_top = 571.0
+offset_right = 58.0
+offset_bottom = 611.0
 
 [node name="MoedasLabel" type="Label" parent="Control" unique_id=1417579967]
 layout_mode = 0

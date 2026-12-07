@@ -1,0 +1,8 @@
+~ start
+do ItemAviso.mostrar("*Lanterna Adquirida*")
+Milena: Já anoiteceu.
+Milena: Que bom que peguei essa lanterna dentro da casa.
+do ItemAviso.mostrar("Clique DIreito para ligar/desligar lanterna")
+do DialogueState.objetivo_atual = "> Fale com a Senhora na saída da vila."
+
+=> END
