@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://d4folgpg7d1mg" path="res://sprites/Cenario/torch_light.png" id="14_1v4wr"]
 [ext_resource type="Texture2D" uid="uid://dgkknoj0xbkwi" path="res://sprites/novos/ArvorezonaEscuro.png" id="14_a22br"]
 [ext_resource type="Script" uid="uid://ctpj4wm5ptp0j" path="res://scripts/flash_light.gd" id="15_pgkwc"]
+[ext_resource type="PackedScene" uid="uid://bp057lgq8sygd" path="res://scenes/corpo_seco.tscn" id="18_1v4wr"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4ybkb"]
 atlas = ExtResource("5_jgfus")
@@ -488,3 +489,7 @@ shape = SubResource("RectangleShape2D_qy5n6")
 [node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D" unique_id=941751957]
 position = Vector2(131.5, 627.5)
 shape = SubResource("RectangleShape2D_vuvg7")
+
+[node name="CorpoSeco" parent="." unique_id=67374833 instance=ExtResource("18_1v4wr")]
+position = Vector2(209.99998, 84)
+scale = Vector2(0.18466468, 0.18466468)

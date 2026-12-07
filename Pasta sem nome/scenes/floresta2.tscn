@@ -576,7 +576,7 @@ shape = SubResource("RectangleShape2D_3rntx")
 position = Vector2(587, 504)
 rotation = -1.5707964
 script = ExtResource("14_xpgg6")
-cena_destino = "uid://dg1tgdbaot43l"
+cena_destino = "uid://c4sgfrm6mrb3r"
 
 [node name="apareceseta" type="Area2D" parent="Setadesaída" unique_id=420026695]
 rotation = -1.5707964

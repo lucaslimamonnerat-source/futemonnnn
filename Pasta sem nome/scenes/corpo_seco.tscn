@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bp057lgq8sygd"]
+
+[ext_resource type="Texture2D" uid="uid://ic1dp3q4oyuq" path="res://sprites/novos/CorpoSeco.png" id="1_r67tn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pscsh"]
+atlas = ExtResource("1_r67tn")
+region = Rect2(0, 0, 288, 480)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k5owc"]
+atlas = ExtResource("1_r67tn")
+region = Rect2(288, 0, 288, 480)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1iice"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pscsh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k5owc")
+}],
+"loop": 1,
+"name": &"anim",
+"speed": 1.0
+}]
+
+[node name="CorpoSeco" type="CharacterBody2D" unique_id=67374833]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1369534044]
+sprite_frames = SubResource("SpriteFrames_1iice")
+animation = &"anim"
+frame_progress = 0.232654

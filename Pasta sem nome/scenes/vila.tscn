@@ -22268,7 +22268,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1iice"]
-size = Vector2(177, 65.25)
+size = Vector2(145, 65.25)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1iice"]
 radius = 26.066345
@@ -22569,7 +22569,7 @@ position = Vector2(357.25, 143)
 shape = SubResource("RectangleShape2D_1iice")
 
 [node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D" unique_id=1566153216]
-position = Vector2(188.5, 139.25)
+position = Vector2(172.5, 139.25)
 shape = SubResource("RectangleShape2D_1iice")
 
 [node name="HUD" parent="." unique_id=1490686676 instance=ExtResource("16_wnybt")]

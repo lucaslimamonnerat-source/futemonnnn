@@ -1,0 +1,8 @@
+~ start
+Milena: Esse caixão aberto.... 
+Milena: Tem marcas de garra aqui.
+- Tirar uma foto
+	Milena: Melhor guardar isso.
+	do ItemAviso.mostrar("FOTO REGISTRADA")
+- Ir embora => END
+=> END

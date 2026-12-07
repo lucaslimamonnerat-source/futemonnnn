@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://d1ut2gkrb57ow"
+path="res://.godot/imported/caixao.dialogue-0e992dd326616b2544871cb60cee5167.tres"
+
+[deps]
+
+source_file="res://dialogue/caixao.dialogue"
+dest_files=["res://.godot/imported/caixao.dialogue-0e992dd326616b2544871cb60cee5167.tres"]
+
+[params]
+
+defaults=true
