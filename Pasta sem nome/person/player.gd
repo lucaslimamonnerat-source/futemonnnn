@@ -150,6 +150,13 @@ func _process(delta: float) -> void:
 
 	if Input.is_action_just_pressed("ataque") and porta_proxima != null and not interagindo:
 		interagir_com_porta()
+	
+	if Input.is_action_just_pressed("muda1"):
+		get_tree().change_scene_to_file("res://scenes/vila.tscn")
+	if Input.is_action_just_pressed("muda2"):
+		get_tree().change_scene_to_file("res://scenes/floresta2.tscn")
+	if Input.is_action_just_pressed("muda3"):
+		get_tree().change_scene_to_file("res://scenes/vila_escura.tscn")
 
 	check_ground_type()
 

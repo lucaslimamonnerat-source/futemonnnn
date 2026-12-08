@@ -1,7 +1,11 @@
 extends Node2D
 
-@export var escala_focado: Vector2 = Vector2(0.22, 0.22)
-@export var escala_normal: Vector2 = Vector2(0.182, 0.182)
+@export var escala_destaque: float = 0.42
+@export var escala_canto: float = 0.18
+@export var aumento_foco: float = 1.1
+
+const FONTE = preload("res://dialogue/balloon/PressStart2P-Regular.ttf")
+var aviso: CanvasLayer
 @export var tempo_animacao: float = 0.15
 
 const selecionoupersonagem = "res://efeitosonoros/personagemselecionado.mp3"
@@ -32,8 +36,10 @@ func _ready() -> void:
 	audio_selecao.stream = load(selecionoupersonagem)
 	add_child(audio_selecao)
 
+	add_child(preload("res://scripts/fundo_home.gd").new())
 	carregar_personagens(self)
 
+	criar_textos()
 	if personagens.size() > 0:
 		atualizar_selecao(0)
 
@@ -41,7 +47,10 @@ func carregar_personagens(node: Node) -> void:
 	for child in node.get_children():
 		if child.name.begins_with("ShadowPlayer") and child is Area2D:
 			personagens.append(child)
-			child.scale = escala_normal
+			child.scale = escala_de(child, false)
+			if not child.disponivel:
+				child.modulate = Color(0.3, 0.3, 0.38)
+			child.mouse_entered.connect(_on_personagem_mouse_entered.bind(child))
 			if not child.input_event.is_connected(_on_personagem_input_event.bind(child)):
 				child.input_event.connect(_on_personagem_input_event.bind(child))
 		if child.get_child_count() > 0:
@@ -103,9 +112,9 @@ func atualizar_selecao(novo_indice: int) -> void:
 	if novo_indice != indice_selecionado and audio_foco.stream:
 		audio_foco.play()
 	if personagens.size() > indice_selecionado:
-		animar_personagem(personagens[indice_selecionado], escala_normal)
+		animar_personagem(personagens[indice_selecionado], escala_de(personagens[indice_selecionado], false))
 	indice_selecionado = novo_indice
-	animar_personagem(personagens[indice_selecionado], escala_focado)
+	animar_personagem(personagens[indice_selecionado], escala_de(personagens[indice_selecionado], true))
 
 func animar_personagem(personagem: Area2D, escala_alvo: Vector2) -> void:
 	var tween = create_tween()
@@ -121,11 +130,72 @@ func _on_personagem_input_event(_viewport: Node, event: InputEvent, _shape_idx: 
 
 # Agora "ativar" só abre o menu; a troca de cena acontece nos botões
 func ativar_personagem(personagem: Area2D) -> void:
+	if not personagem.disponivel:
+		mostrar_indisponivel()
+		return
 	if not ("ir" in personagem) or personagem.ir == "":
 		return
 	personagem_menu = personagem
 	State.playerAtual = personagem.personagem   # antes do has_save()!
 	abrir_menu()
+# ---------------- Visual ----------------
+
+func escala_de(personagem: Area2D, focado: bool) -> Vector2:
+	var base = escala_destaque if personagem.disponivel else escala_canto
+	return Vector2.ONE * base * (aumento_foco if focado else 1.0)
+
+func _on_personagem_mouse_entered(personagem: Area2D) -> void:
+	if not menu:
+		atualizar_selecao(personagens.find(personagem))
+
+func criar_textos() -> void:
+	criar_texto("Escolha sua história", Vector2(640, 80), 28, Color.WHITE)
+	for p in personagens:
+		if p.disponivel:
+			criar_texto(p.personagem.to_upper(), Vector2(p.position.x, 560), 28, Color(1.0, 0.85, 0.3))
+			criar_texto("Clique ou aperte ESPAÇO", Vector2(p.position.x, 610), 12, Color.WHITE)
+		else:
+			var cinza = Color(0.6, 0.6, 0.65)
+			criar_texto(p.personagem + "\nEm breve", Vector2(p.position.x, p.position.y + 55), 12, cinza)
+
+func criar_texto(texto: String, centro: Vector2, tamanho: int, cor: Color) -> void:
+	var l := Label.new()
+	l.text = texto
+	l.add_theme_font_override("font", FONTE)
+	l.add_theme_font_size_override("font_size", tamanho)
+	l.add_theme_color_override("font_color", cor)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	l.size.x = 600
+	l.position = centro - Vector2(300, 0)
+	add_child(l)
+
+func mostrar_indisponivel() -> void:
+	if aviso:
+		return
+	if audio_foco.stream:
+		audio_foco.play()
+	aviso = CanvasLayer.new()
+	aviso.layer = 5
+	add_child(aviso)
+	var centro := CenterContainer.new()
+	centro.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	aviso.add_child(centro)
+	centro.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var painel := PanelContainer.new()
+	painel.theme = load("res://menu_tema.tres")
+	centro.add_child(painel)
+	var l := Label.new()
+	l.text = "Indisponível por enquanto...\nMas em breve terá novidade!"
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	painel.add_child(l)
+	var tween = create_tween()
+	tween.tween_interval(2.0)
+	tween.tween_property(centro, "modulate:a", 0.0, 0.4)
+	await tween.finished
+	aviso.queue_free()
+	aviso = null
+
 # ---------------- Menu ----------------
 
 func abrir_menu() -> void:

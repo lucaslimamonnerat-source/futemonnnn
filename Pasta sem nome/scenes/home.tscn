@@ -5,8 +5,6 @@
 [ext_resource type="Texture2D" uid="uid://dw37t765fxc7v" path="res://sprites/Milena2.0/MilenaIdleAnimation.png" id="2_w18ys"]
 [ext_resource type="Texture2D" uid="uid://7xjviyvfvr0d" path="res://sprites/Iris/1IrisIdle.png" id="3_reixx"]
 [ext_resource type="PackedScene" uid="uid://dske1gb86d374" path="res://scenes/objects/fodareu.tscn" id="4_reixx"]
-[ext_resource type="Texture2D" uid="uid://bdsh0fn44lc4d" path="res://sprites/Inventory/bill.png" id="4_uhids"]
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_86ap7"]
 size = Vector2(252.78577, 362.69287)
 
@@ -17,7 +15,7 @@ size = Vector2(236.29993, 236.29974)
 script = ExtResource("1_yxilm")
 
 [node name="ShadowPlayer" parent="." unique_id=2006692589 instance=ExtResource("1_krot7")]
-position = Vector2(644.00006, 202.00002)
+position = Vector2(640, 300)
 scale = Vector2(0.18197225, 0.18197225)
 ir = "cidadeladomal.tscn"
 personagem = "Milena"
@@ -41,10 +39,11 @@ scale = Vector2(0.9999999, 0.9999999)
 shape = SubResource("RectangleShape2D_86ap7")
 
 [node name="ShadowPlayer2" parent="." unique_id=1498380138 instance=ExtResource("1_krot7")]
-position = Vector2(496, 278.00003)
+position = Vector2(1090, 500)
 scale = Vector2(0.18197225, 0.18197225)
 ir = "iris.tscn"
 personagem = "Iris"
+disponivel = false
 
 [node name="1IrisIdle" type="Sprite2D" parent="ShadowPlayer2" unique_id=1118261105]
 position = Vector2(4.121582, -1.373764)
@@ -64,74 +63,8 @@ position = Vector2(6.8686523, 1.3737946)
 scale = Vector2(0.9999999, 0.9999999)
 shape = SubResource("RectangleShape2D_8imwq")
 
-[node name="ShadowPlayer3" parent="." unique_id=267876883 instance=ExtResource("1_krot7")]
-position = Vector2(792, 281)
-scale = Vector2(0.18197225, 0.18197225)
-ir = "teste_obj.tscn"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ShadowPlayer3" unique_id=1368188326]
-position = Vector2(0, 5.4953613)
-scale = Vector2(0.9999999, 0.9999999)
-shape = SubResource("RectangleShape2D_86ap7")
-
-[node name="Sprite2D" type="Sprite2D" parent="ShadowPlayer3" unique_id=1113542509]
-position = Vector2(6.6359863, -4.354126)
-scale = Vector2(0.7039313, 0.7039313)
-texture = ExtResource("4_uhids")
-
-[node name="Button" type="Button" parent="ShadowPlayer3" unique_id=1412538852]
-visible = false
-offset_left = -41.660522
-offset_top = -36.22644
-offset_right = 41.66028
-offset_bottom = 83.32074
-
-[node name="ShadowPlayer4" parent="." unique_id=2014151812 instance=ExtResource("1_krot7")]
-position = Vector2(526, 451)
-scale = Vector2(0.18197225, 0.18197225)
-ir = "teste_obj.tscn"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ShadowPlayer4" unique_id=1770264820]
-position = Vector2(0, 5.4953613)
-scale = Vector2(0.9999999, 0.9999999)
-shape = SubResource("RectangleShape2D_86ap7")
-
-[node name="Sprite2D" type="Sprite2D" parent="ShadowPlayer4" unique_id=1336527631]
-position = Vector2(6.6359863, -4.354126)
-scale = Vector2(0.7039313, 0.7039313)
-texture = ExtResource("4_uhids")
-
-[node name="Button" type="Button" parent="ShadowPlayer4" unique_id=1711283636]
-visible = false
-offset_left = -41.660522
-offset_top = -36.22644
-offset_right = 41.66028
-offset_bottom = 83.32074
-
-[node name="ShadowPlayer5" parent="." unique_id=1395144112 instance=ExtResource("1_krot7")]
-position = Vector2(769, 455)
-scale = Vector2(0.18197225, 0.18197225)
-ir = "teste_obj.tscn"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ShadowPlayer5" unique_id=1591183379]
-position = Vector2(0, 5.4953613)
-scale = Vector2(0.9999999, 0.9999999)
-shape = SubResource("RectangleShape2D_86ap7")
-
-[node name="Sprite2D" type="Sprite2D" parent="ShadowPlayer5" unique_id=965600896]
-position = Vector2(6.6359863, -4.354126)
-scale = Vector2(0.7039313, 0.7039313)
-texture = ExtResource("4_uhids")
-
-[node name="Button" type="Button" parent="ShadowPlayer5" unique_id=587861268]
-visible = false
-offset_left = -41.660522
-offset_top = -36.22644
-offset_right = 41.66028
-offset_bottom = 83.32074
-
 [node name="Fodareu" parent="." unique_id=1299819640 instance=ExtResource("4_reixx")]
-position = Vector2(639, 337)
+position = Vector2(640, 470)
 scale = Vector2(3, 3)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=213369414]
