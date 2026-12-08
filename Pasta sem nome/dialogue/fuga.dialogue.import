@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://domnd5p8qi1ha"
+path="res://.godot/imported/fuga.dialogue-0e153763e203d56497d1c78fd8aaf7c9.tres"
+
+[deps]
+
+source_file="res://dialogue/fuga.dialogue"
+dest_files=["res://.godot/imported/fuga.dialogue-0e153763e203d56497d1c78fd8aaf7c9.tres"]
+
+[params]
+
+defaults=true

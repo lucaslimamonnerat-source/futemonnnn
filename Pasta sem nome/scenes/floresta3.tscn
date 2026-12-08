@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://dg1tgdbaot43l"]
 
 [ext_resource type="Texture2D" uid="uid://8vi7la826dvd" path="res://sprites/novos/FlorestaFim.png" id="1_o274o"]
-[ext_resource type="PackedScene" uid="uid://dhuw5npy0udy7" path="res://person/player.tscn" id="2_ktplx"]
+[ext_resource type="PackedScene" uid="uid://dhuw5npy0udy7" path="res://dialogue/person/player.tscn" id="2_ktplx"]
 [ext_resource type="PackedScene" uid="uid://xebp7gqm6ufl" path="res://scenes/actions/menu.tscn" id="3_a22br"]
 [ext_resource type="PackedScene" uid="uid://cowkk0ukxb8fl" path="res://scenes/actions/Inventory.tscn" id="4_sw3vy"]
 [ext_resource type="Texture2D" uid="uid://dw37t765fxc7v" path="res://sprites/Milena2.0/MilenaIdleAnimation.png" id="5_jgfus"]
@@ -18,6 +18,8 @@
 [ext_resource type="Texture2D" uid="uid://dgkknoj0xbkwi" path="res://sprites/novos/ArvorezonaEscuro.png" id="14_a22br"]
 [ext_resource type="Script" uid="uid://ctpj4wm5ptp0j" path="res://scripts/flash_light.gd" id="15_pgkwc"]
 [ext_resource type="PackedScene" uid="uid://bp057lgq8sygd" path="res://scenes/corpo_seco.tscn" id="18_1v4wr"]
+[ext_resource type="Script" uid="uid://bnuvwetp7helg" path="res://scripts/corpo_seco.gd" id="19_corpo"]
+[ext_resource type="Script" uid="uid://be658tanrf3qw" path="res://scripts/cutscene_corpo_seco.gd" id="20_cut"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4ybkb"]
 atlas = ExtResource("5_jgfus")
@@ -392,6 +394,9 @@ size = Vector2(47, 455)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vuvg7"]
 size = Vector2(261, 27)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cut"]
+size = Vector2(80, 20)
+
 [node name="Node2D" type="Node2D" unique_id=1112977022]
 y_sort_enabled = true
 
@@ -493,3 +498,16 @@ shape = SubResource("RectangleShape2D_vuvg7")
 [node name="CorpoSeco" parent="." unique_id=67374833 instance=ExtResource("18_1v4wr")]
 position = Vector2(209.99998, 84)
 scale = Vector2(0.18466468, 0.18466468)
+script = ExtResource("19_corpo")
+
+[node name="CutsceneCorpoSeco" type="Area2D" parent="." unique_id=1112978995 node_paths=PackedStringArray("player", "corpo_seco")]
+position = Vector2(204, 265)
+script = ExtResource("20_cut")
+player = NodePath("../player")
+corpo_seco = NodePath("../CorpoSeco")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CutsceneCorpoSeco" unique_id=2021139044]
+shape = SubResource("RectangleShape2D_cut")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=801321420]
+color = Color(0.14406255, 0.14406255, 0.14406255, 1)

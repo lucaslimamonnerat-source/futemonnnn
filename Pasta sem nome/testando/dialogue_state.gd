@@ -6,6 +6,7 @@ var missao_iniciada: bool = false
 var vezes_que_conversou: int = 0
 var validade = 0
 var chefeFala = 0
+var aparece = false
 var flags: Dictionary = {}   # coringa para flags avulsas
 var mostramoeda = false
 var onibusPago = false
@@ -16,6 +17,7 @@ var entradaCidade = 0
 var objetivoAtual = ""
 var casaLiberada = 0
 var npcLiberado = 0
+var fugiu = false # escapou do corpo seco com a foto
 
 signal objetivo_mudou(novo_objetivo: String)
 
@@ -57,3 +59,6 @@ func load_save_data(data: Dictionary) -> void:
 func reset() -> void:
 	for key in _defaults:
 		set(key, _defaults[key].duplicate(true) if _defaults[key] is Dictionary or _defaults[key] is Array else _defaults[key])
+
+func mostrar_final() -> void:
+	get_tree().root.add_child(load("res://scripts/final_bom.gd").new())

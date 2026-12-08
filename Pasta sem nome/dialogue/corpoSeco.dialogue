@@ -1,0 +1,29 @@
+~ start
+Milena: Que cheiro é esse...? Tem alguma coisa ali na frente.
+do milena_aproximar()
+Milena: N-não pode ser...
+Milena: O Corpo Seco! Ele é REAL!
+do corpo_seco_avancar()
+Milena: Ele tá vindo! Não, não, não...
+Milena: Espera... a tocha! Eu ainda tenho a tocha!
+do usar_tocha()
+Milena: SAI DE PERTO DE MIM!
+do corpo_seco_recuar()
+Milena: Ele tem medo do fogo...
+Milena: É a minha chance. Uma foto, rápido!
+do tirar_foto()
+Milena: Consegui! O Fred vai ter que acreditar nisso.
+Milena: Agora corre!
+do milena_fugir()
+=> END
+
+~ sem_tocha
+Milena: Que cheiro é esse...? Tem alguma coisa ali na frente.
+do milena_aproximar()
+Milena: N-não pode ser...
+Milena: O Corpo Seco! Ele é REAL!
+do ataque_final()
+Milena: Não... fica longe de mim!
+Milena: A senhora falou em fogo... e eu não tenho nada...
+Milena: Alguém... me ajuda...
+=> END

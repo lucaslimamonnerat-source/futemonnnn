@@ -1,6 +1,7 @@
 extends Area2D
 
 const BALLOON = preload("res://dialogue/balloon/pokemon_balloon.tscn")
+const MINIGAME = preload("res://scripts/minigame_tocha.gd")
 
 
 @export var dialogue_resource: DialogueResource
@@ -16,7 +17,11 @@ func action() -> void:
 		ItemAviso.mostrar(item_name + " Adquirido")
 		Game.tochaFeita += 1
 		if Game.tochaFeita == 3:
-			DialogueManager.show_dialogue_balloon_scene(BALLOON, dialogue_resource, dialogue_start, [self])
+			var minigame = MINIGAME.new()
+			minigame.dialogo = dialogue_resource
+			minigame.inicio = dialogue_start
+			# vai na cena, porque este item é apagado logo em seguida
+			get_tree().current_scene.add_child(minigame)
 
 	elif item_name == "Bateria":
 		if State.batteryLant >= 99:

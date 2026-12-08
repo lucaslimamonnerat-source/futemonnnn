@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://djup0xsekwiti" path="res://scenes/onibus.tscn" id="1_mu4f5"]
 [ext_resource type="Texture2D" uid="uid://btu4cvb5yrcla" path="res://sprites/novos/vila1.png" id="2_enrdf"]
-[ext_resource type="PackedScene" uid="uid://dhuw5npy0udy7" path="res://person/player.tscn" id="3_ndnkq"]
+[ext_resource type="PackedScene" uid="uid://dhuw5npy0udy7" path="res://dialogue/person/player.tscn" id="3_ndnkq"]
 [ext_resource type="PackedScene" uid="uid://xebp7gqm6ufl" path="res://scenes/actions/menu.tscn" id="4_3u41f"]
 [ext_resource type="PackedScene" uid="uid://cowkk0ukxb8fl" path="res://scenes/actions/Inventory.tscn" id="5_sr1v7"]
 [ext_resource type="Texture2D" uid="uid://dw37t765fxc7v" path="res://sprites/Milena2.0/MilenaIdleAnimation.png" id="6_k7xnn"]
@@ -20136,7 +20136,7 @@ position = Vector2(81, 728)
 shape = SubResource("CircleShape2D_m8il4")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1615793228]
-color = Color(0.08468992, 0.08468992, 0.08468992, 1)
+color = Color(0.099985994, 0.099985994, 0.099985994, 1)
 
 [node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=1739583041]
 position = Vector2(-271, -310)

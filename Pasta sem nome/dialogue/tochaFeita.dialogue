@@ -1,7 +1,6 @@
 ~ start
-Milena: Acho que dá pra fazer algo com isso....
-Milena: ........
-Milena: Pronto.
+Milena: ISSO. Quem diria que aquelas aulas como escoteira teria valido tanto.
+Milena: De acordo com a Senhora isso deve afugentar aquela *coisa*....
 set State.tochaTenho = true
 do ItemAviso.mostrar("Tocha Fabricada. Adicionada ao Inventário.")
 => END

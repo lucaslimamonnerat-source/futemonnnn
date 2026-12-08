@@ -808,3 +808,6 @@ shape = SubResource("RectangleShape2D_ttip5")
 position = Vector2(290, 557)
 rotation = 1.5707964
 shape = SubResource("RectangleShape2D_ttip5")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1628886748]
+color = Color(0.14406255, 0.14406255, 0.14406255, 1)

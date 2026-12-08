@@ -1522,3 +1522,6 @@ texture = ExtResource("23_2t86w")
 
 [node name="Puxar" parent="." unique_id=1464245305 instance=ExtResource("24_dyyek")]
 dialogue_resource = ExtResource("25_b378s")
+
+[node name="CanvasModulate2" type="CanvasModulate" parent="." unique_id=1655229659]
+color = Color(0.14406255, 0.14406255, 0.14406255, 1)

@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://dhuw5npy0udy7"]
+
+[ext_resource type="Script" uid="uid://3bxmeimwr5id" path="res://person/player.gd" id="1_hi1in"]
+[ext_resource type="FontFile" uid="uid://db377vhd2sd2x" path="res://sprites/fonts/pokemon_pixel_font.ttf" id="3_1mrgb"]
+[ext_resource type="Script" uid="uid://jerdukiub2jd" path="res://scenes/moedinha.gd" id="4_q8qbe"]
+[ext_resource type="AudioStream" uid="uid://bq0c0hkhxu83p" path="res://efeitosonoros/player_walking.mp3" id="9_4cgrj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4cgrj"]
+size = Vector2(6, 4.25)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_86ap7"]
+
+[node name="player" type="CharacterBody2D" unique_id=1550785553 groups=["player"]]
+script = ExtResource("1_hi1in")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1747656750]
+position = Vector2(0, 4.125)
+shape = SubResource("RectangleShape2D_4cgrj")
+
+[node name="Direction" type="Marker2D" parent="." unique_id=485724777]
+
+[node name="ActionableFinger" type="Area2D" parent="Direction" unique_id=2059685597]
+collision_layer = 0
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Direction/ActionableFinger" unique_id=2081840083]
+position = Vector2(0, 7.000001)
+scale = Vector2(0.4774629, 0.4774629)
+shape = SubResource("CircleShape2D_86ap7")
+
+[node name="playerandando" type="AudioStreamPlayer2D" parent="." unique_id=1524003231]
+stream = ExtResource("9_4cgrj")
+bus = &"SFX"
+
+[node name="playerbatendo" type="AudioStreamPlayer2D" parent="." unique_id=2077012990]
+bus = &"SFX"
+
+[node name="GroundDetector" type="RayCast2D" parent="." unique_id=590135791]
+target_position = Vector2(0, 16)
+
+[node name="Control" type="Control" parent="." unique_id=1975828203]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Control" unique_id=1421127768]
+layout_mode = 0
+offset_left = -70.874
+offset_top = -37.105
+offset_right = 79.581566
+offset_bottom = 47.64529
+theme_override_fonts/normal_font = ExtResource("3_1mrgb")
+script = ExtResource("4_q8qbe")

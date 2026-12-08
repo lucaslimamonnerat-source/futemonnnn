@@ -1,6 +1,8 @@
 using DialogueState
 
 ~ start
+if fugiu:
+	=> final
 if chefeFala == 0:
 	set chefeFala = 1
 	set validade = 1
@@ -25,4 +27,27 @@ elif onibusFala == 1 and not onibusPago:
 	Fred: Inacreditável. Dá uma olhada nas caixas do escritório, sempre tem uns trocados esquecidos por lá.
 else:
 	Fred: Ainda aqui? Vá logo.
+=> END
+
+~ final
+set DialogueState.aparece = true
+Fred: Milena?! Olha o seu estado. O que aconteceu?
+Milena: Aconteceu a sua matéria, chefe.
+Sora: Você voltou! Achei que ia ter que herdar a sua mesa.
+Milena: Também senti sua falta.
+Milena: Aqui. As fotos.
+Fred: ......
+Fred: Isso é... isso é o que eu tô pensando?
+Milena: O Corpo Seco. Ele é real.
+Milena: Achei o caixão aberto, cheio de marcas de garra. Depois ele apareceu na minha frente.
+Sora: E você ainda parou pra tirar foto?!
+Milena: Ele tem medo de fogo. Foi a minha única chance.
+Fred: Em vinte anos de jornal, eu nunca vi nada parecido.
+Fred: Parem as máquinas. Isso vai na primeira página.
+Fred: Com o seu nome, Milena. Você mereceu.
+Sora: Parabéns, querida. De verdade.
+Milena: Obrigada... agora eu só quero dormir por uma semana.
+Fred: Três dias.
+Milena: .....Fechado.
+do DialogueState.mostrar_final()
 => END

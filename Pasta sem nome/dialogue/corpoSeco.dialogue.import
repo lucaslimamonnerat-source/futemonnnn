@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://s61ayyh6xu3j"
+path="res://.godot/imported/corpoSeco.dialogue-a5a6054b9e380814729d1d74a1bfbc7d.tres"
+
+[deps]
+
+source_file="res://dialogue/corpoSeco.dialogue"
+dest_files=["res://.godot/imported/corpoSeco.dialogue-a5a6054b9e380814729d1d74a1bfbc7d.tres"]
+
+[params]
+
+defaults=true

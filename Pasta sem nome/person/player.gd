@@ -33,8 +33,13 @@ var inventory = Inv.items
 @onready var marcado: Marker2D = $Direction
 var targetPosition: Vector2
 var pescando = false
+var em_cutscene = false
+var tocha_cutscene = false
+var _luz_original = {}
 
 func _on_dialogue_ended(_resource: DialogueResource) -> void:
+	if em_cutscene:
+		return # quem libera o player é a própria cutscene
 	podeAndar = 1
 
 func _ready():
@@ -45,6 +50,8 @@ func _ready():
 			tocha_light.visible = true
 	State.playerAtual = atualPlayer
 	add_to_group("player")
+	if DialogueState.fugiu:
+		_checar_escritorio.call_deferred()
 	randomize()
 	DialogueManager.dialogue_ended.connect(_on_dialogue_ended)
 	print(">>> chegou_de_onibus = ", State.chegou_de_onibus)
@@ -53,6 +60,15 @@ func _ready():
 		# deferred: roda no fim do frame, depois de qualquer outro script
 		# da cena que mexa na posição do player
 		_ir_para_ponto_onibus.call_deferred()
+
+# Depois da fuga: se esta cena é a do chefe, a conversa final começa sozinha
+func _checar_escritorio() -> void:
+	var cena = owner if owner else get_parent()
+	for no in cena.find_children("*", "Area2D", true, false):
+		var dialogo = no.get("dialogue_resource")
+		if dialogo and dialogo.resource_path.ends_with("/chefe.dialogue"):
+			DialogueManager.show_dialogue_balloon_scene(BALLOON, dialogo, "final")
+			return
 
 func cimaOlhar():
 	$animaco.play("idleC")
@@ -67,6 +83,8 @@ func _ir_para_ponto_onibus() -> void:
 			cam.reset_smoothing()
 
 func _unhandled_input(event: InputEvent) -> void:
+	if em_cutscene:
+		return
 	if Input.is_action_just_pressed("ui_accept"):
 		var actionables = actionable_finder.get_overlapping_areas()
 		if actionables.is_empty():
@@ -117,12 +135,14 @@ func interagir_com_porta():
 		print("ERRO: Nenhuma cena de destino definida para a porta!")
 
 func _process(delta: float) -> void:
+	visible = !DialogueState.aparece
+	
 	if tocha_light:
-		if State.tochaTenho == false:
-			tocha_light.visible = false
-		else: 
-			tocha_light.visible = true
-		
+		tocha_light.visible = State.tochaTenho or tocha_cutscene
+
+	if em_cutscene:
+		return # a cutscene controla a Milena
+
 	targetPosition = get_global_mouse_position()
 
 	if Input.is_action_pressed("sair"):
@@ -282,3 +302,70 @@ func voltar() -> void:
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	pass # Replace with function body.
+
+#region Cutscene
+
+func iniciar_cutscene() -> void:
+	em_cutscene = true
+	podeAndar = 0
+	# termina o passo que já estava em andamento
+	while moving:
+		await get_tree().process_frame
+	playerWalkingAudioStream.stop()
+	$animaco.play(situationAtual)
+
+func terminar_cutscene() -> void:
+	em_cutscene = false
+	podeAndar = 1
+
+func cutscene_olhar(direcao: Vector2) -> void:
+	if absf(direcao.x) > absf(direcao.y):
+		situationAtual = "idleL"
+		$animaco.flip_h = direcao.x < 0
+	else:
+		situationAtual = "idleC" if direcao.y < 0 else "idle"
+		$animaco.flip_h = false
+	$animaco.play(situationAtual)
+
+# Anda primeiro na horizontal e depois na vertical (ignora colisão)
+func cutscene_andar_ate(destino: Vector2, velocidade: float) -> void:
+	await _cutscene_trecho(Vector2(destino.x, global_position.y), velocidade)
+	await _cutscene_trecho(destino, velocidade)
+
+func _cutscene_trecho(destino: Vector2, velocidade: float) -> void:
+	var delta_pos = destino - global_position
+	if delta_pos.length() < 1.0:
+		return
+	cutscene_olhar(delta_pos)
+	if absf(delta_pos.x) > absf(delta_pos.y):
+		$animaco.play("run")
+	else:
+		$animaco.play("runC" if delta_pos.y < 0 else "runB")
+	playerWalkingAudioStream.play()
+	var tween = create_tween()
+	tween.tween_property(self, "global_position", destino, delta_pos.length() / velocidade)
+	await tween.finished
+	playerWalkingAudioStream.stop()
+	$animaco.play(situationAtual)
+
+func cutscene_acender_tocha() -> void:
+	if not tocha_light:
+		return
+	_luz_original = {"escala": tocha_light.texture_scale, "energia": tocha_light.energy, "cor": tocha_light.color}
+	tocha_cutscene = true
+	tocha_light.visible = true
+	var tween = create_tween().set_parallel()
+	tween.tween_property(tocha_light, "texture_scale", tocha_light.texture_scale * 3.5, 0.4)
+	tween.tween_property(tocha_light, "energy", 1.8, 0.4)
+	tween.tween_property(tocha_light, "color", Color(1.0, 0.6, 0.2), 0.4)
+	await tween.finished
+
+func cutscene_apagar_tocha() -> void:
+	if _luz_original.is_empty():
+		return
+	tocha_light.texture_scale = _luz_original.escala
+	tocha_light.energy = _luz_original.energia
+	tocha_light.color = _luz_original.cor
+	tocha_cutscene = false
+
+#endregion
