@@ -87,7 +87,7 @@ theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_egsp4")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_oiqld")
 theme_override_styles/hover = SubResource("StyleBoxFlat_4jmj5")
-text = "AI DENTO"
+text = "DESCOBRIR"
 
 [node name="Button2" type="Button" parent="." unique_id=355904285]
 texture_filter = 1
@@ -104,7 +104,7 @@ theme_override_fonts/font = ExtResource("3_4jmj5")
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_egsp4")
 theme_override_styles/hover = SubResource("StyleBoxFlat_4jmj5")
-text = "OPRESSOES"
+text = "OPÇÕES"
 
 [node name="Button3" type="Button" parent="." unique_id=677937032]
 texture_filter = 1

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bk72tbymyslod"
+path="res://.godot/imported/epilogoIris.dialogue-51cd69f72e101a39066242c63ad37c4e.tres"
+
+[deps]
+
+source_file="res://dialogue/epilogoIris.dialogue"
+dest_files=["res://.godot/imported/epilogoIris.dialogue-51cd69f72e101a39066242c63ad37c4e.tres"]
+
+[params]
+
+defaults=true

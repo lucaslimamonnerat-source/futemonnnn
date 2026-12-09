@@ -24,6 +24,8 @@
 [ext_resource type="Texture2D" uid="uid://d4folgpg7d1mg" path="res://sprites/Cenario/torch_light.png" id="20_fa886"]
 [ext_resource type="Resource" uid="uid://0ramutxem8yx" path="res://dialogue/tochaFeita.dialogue" id="21_3rntx"]
 [ext_resource type="Script" uid="uid://ctpj4wm5ptp0j" path="res://scripts/flash_light.gd" id="21_akfec"]
+[ext_resource type="PackedScene" uid="uid://dtcfc31hscsqj" path="res://scenes/objetivo.tscn" id="25_akfec"]
+[ext_resource type="PackedScene" uid="uid://dlhj70yi3rm8f" path="res://scenes/actions/hud.tscn" id="26_fp0dn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1hb6w"]
 size = Vector2(180.98376, 160.87463)
@@ -477,7 +479,7 @@ frame = 1
 
 [node name="pick" parent="craft" unique_id=1123286511 instance=ExtResource("19_3rntx")]
 dialogue_resource = ExtResource("21_3rntx")
-item_name = "Graveto"
+item_name = "Isqueiro"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="craft/pick" unique_id=253126065]
 position = Vector2(3.3515625, -6.1035156e-05)
@@ -811,3 +813,7 @@ shape = SubResource("RectangleShape2D_ttip5")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1628886748]
 color = Color(0.14406255, 0.14406255, 0.14406255, 1)
+
+[node name="HUD" parent="." unique_id=1490686676 instance=ExtResource("25_akfec")]
+
+[node name="HUD2" parent="." unique_id=816163966 instance=ExtResource("26_fp0dn")]

@@ -30,5 +30,5 @@ func _ready() -> void:
 	State.tochaTenho = false
 	Game.tochaFeita = 0
 	load("res://scripts/cutscene_corpo_seco.gd").ja_aconteceu = false
-	get_tree().change_scene_to_file("res://scenes/menu_start.tscn")
+	get_tree().change_scene_to_file("res://scenes/creditos.tscn")
 	queue_free()

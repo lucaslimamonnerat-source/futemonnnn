@@ -500,3 +500,6 @@ scale = Vector2(0.17203674, 0.17592563)
 sprite_frames = SubResource("SpriteFrames_ao5xu")
 animation = &"setapiscando"
 autoplay = "setapiscando"
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1256221155]
+color = Color(0.14406255, 0.14406255, 0.14406255, 1)

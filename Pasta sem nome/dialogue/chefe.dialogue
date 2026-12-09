@@ -19,7 +19,10 @@ if chefeFala == 0:
 	Milena: Existe uma floresta perto dessa vila, e lá é onde os boatos começaram.
 	Fred: Ótimo. Parta ainda hoje e só volte quando conseguir o material que a gente precisa.
 	Milena: Pode deixar chefe. Não vai se arrepender.
-	Fred: Assim espero...
+	Fred: Assim espero.
+	Fred: Aliás, toma essa grana para pegar o ônibus. Vá logo.
+	set State.coins_state += 12
+	do ItemAviso.mostrar("12 moedas recebidas.")
 	do DialogueState.objetivo_atual = "> Ir para Vila Nula de onibus."
 elif onibusFala == 1 and not onibusPago:
 	Fred: Ainda aqui? Não me diga que não tem dinheiro nem pro ônibus.
